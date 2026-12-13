@@ -1,5 +1,6 @@
 import { AvailabilityBar, Button, Insight, Photo } from './ui.jsx'
 import { yen } from '../lib/format.js'
+import { formatKm } from '../lib/geo.js'
 import { usePrefs } from '../lib/prefs.jsx'
 
 // Supermarket markdown sticker, read from the price the API returned.
@@ -24,14 +25,16 @@ function Sticker({ listing, buyerType }) {
   )
 }
 
-export default function ProductCard({ listing, buyerType, onReserve }) {
+export default function ProductCard({ listing, buyerType, onReserve, onHover, highlight = false, distance = null }) {
   const { t, itemName, chainBranch, reason } = usePrefs()
   const [chain, branch] = chainBranch(listing.store_id, listing.store_name)
   const name = itemName(listing.item_id, listing.name)
   const left = listing.guaranteed_left_kg
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card
-      transition-[border-color,box-shadow] duration-200 hover:border-rule hover:shadow-[0_8px_24px_-14px_rgba(19,48,42,.35)]">
+    <article onMouseEnter={() => onHover?.(listing.store_id)} onMouseLeave={() => onHover?.(null)}
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-card
+      transition-[border-color,box-shadow] duration-200 hover:border-rule hover:shadow-[0_8px_24px_-14px_rgba(19,48,42,.35)]
+      ${highlight ? 'border-guaranteed shadow-[0_0_0_3px_rgba(46,158,107,.22)]' : 'border-line'}`}>
       <div className="relative">
         <Photo itemId={listing.item_id} name={name} category={listing.category} className="aspect-video w-full" />
         <Sticker listing={listing} buyerType={buyerType} />
@@ -39,7 +42,7 @@ export default function ProductCard({ listing, buyerType, onReserve }) {
 
       <div className="flex flex-1 flex-col p-[18px]">
         <h3 className="truncate text-[19px] font-medium tracking-[-.005em]">{name}</h3>
-        <p className="mt-1 text-[15px] text-muted">{chain} · {branch}</p>
+        <p className="mt-1 text-[15px] text-muted">{chain} · {branch}{distance != null && <span className="num"> · {formatKm(distance)}</span>}</p>
         <p className="mt-2.5 flex items-baseline gap-1.5">
           <span className="num text-[26px] font-semibold tracking-[-.01em]">{yen(listing.price_per_kg)}</span>
           <span className="text-[15px] text-muted">{t('perKg')}</span>
