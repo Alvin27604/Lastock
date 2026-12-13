@@ -1,0 +1,7 @@
+# Theme in the pitch deck colours
+[theme]
+base = "light"
+primaryColor = "#C2412D"
+backgroundColor = "#F7F5EE"
+secondaryBackgroundColor = "#EAE6DA"
+textColor = "#13302A"

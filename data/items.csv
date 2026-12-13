@@ -1,0 +1,11 @@
+item_id,name,category,list_price_per_kg
+I01,Lettuce,produce,400
+I02,Tomatoes,produce,800
+I03,Spinach,produce,1000
+I04,Bananas,produce,300
+I05,Bread loaf,bakery,600
+I06,Croissants,bakery,1500
+I07,Chicken thigh,meat,1200
+I08,Pork mince,meat,1100
+I09,Salmon fillet,seafood,2500
+I10,Mackerel,seafood,1200
