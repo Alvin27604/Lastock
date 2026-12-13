@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Banana, Beef, ChevronDown, Croissant, Drumstick, Fish, Leaf, Salad, Sparkles, Wheat, X } from 'lucide-react'
 
 // Photos that exist in public/img/<item_id>.jpg. Items without one get a designed tile.
-const PHOTOS = new Set(['I01', 'I02', 'I04', 'I05'])
+const PHOTOS = new Set(['I01', 'I02', 'I03', 'I04', 'I05', 'I06', 'I07', 'I08', 'I09', 'I10'])
 const TILE_ICON = { I01: Salad, I03: Leaf, I04: Banana, I05: Wheat, I06: Croissant, I07: Drumstick,
   I08: Beef, I09: Fish, I10: Fish }
 const TILE_TONE = { produce: '#E6EDDC', bakery: '#F1E6D2', meat: '#F2E1DA', seafood: '#DFE8EA' }
