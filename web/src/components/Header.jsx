@@ -35,11 +35,12 @@ function ThemeSwitch() {
 }
 
 // Dark green top bar. The four steps of the demo day are pills; done steps get a check.
+// One line from lg up in both languages: no wrap, and the check is a corner badge that takes no width.
 export default function Header({ page, onNavigate, done, onReset }) {
   const { t } = usePrefs()
   return (
     <header className="sticky top-0 z-40 bg-forest text-cream shadow-[0_1px_0_rgba(0,0,0,.2)] dark:bg-[#0B1613]">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center lg:flex-nowrap gap-x-5 gap-y-2 px-4 py-3 sm:px-6">
         <button onClick={() => onNavigate('marketplace')} className="flex shrink-0 items-center gap-5" aria-label="ラストック home">
           <img src="/logo-light.png" alt="ラストック rasutokku" className="h-9 w-auto sm:h-10" />
           <span className="hidden border-l border-cream/25 pl-5 text-left text-[14px] leading-snug text-cream/85 xl:block">
@@ -47,7 +48,7 @@ export default function Header({ page, onNavigate, done, onReset }) {
           </span>
         </button>
 
-        <nav className="order-3 grid w-full grid-cols-4 gap-1 lg:order-none lg:flex lg:w-auto lg:flex-1 lg:justify-center lg:gap-1 xl:gap-2"
+        <nav className="order-3 grid w-full grid-cols-4 gap-1 lg:order-none lg:flex lg:w-auto lg:min-w-0 lg:flex-1 lg:justify-center lg:gap-1 xl:gap-2"
           aria-label="Demo day">
           {STEPS.map((s) => {
             const here = s.id === page
@@ -56,12 +57,12 @@ export default function Header({ page, onNavigate, done, onReset }) {
               <button key={s.id} onClick={() => onNavigate(s.id)} aria-current={here ? 'page' : undefined}
                 title={`${t(`time.${s.id}`)}, ${t(`role.${s.id}`)}`}
                 className={`relative flex min-w-0 flex-col items-center gap-1 rounded-2xl px-2 py-2 text-[12px] transition-colors
-                  sm:flex-row sm:justify-center sm:gap-2 sm:rounded-full sm:px-4 sm:text-[15px]
+                  sm:flex-row sm:justify-center sm:gap-2 sm:rounded-full sm:px-4 sm:text-[15px] 2xl:px-3
                   ${here ? 'bg-forest-2 font-semibold text-white ring-1 ring-cream/10' : 'text-cream/80 hover:bg-white/5 hover:text-white'}`}>
                 <Icon size={18} strokeWidth={1.75} className="shrink-0" />
                 <span className="truncate lg:overflow-visible lg:whitespace-nowrap">{t(`step.${s.id}`)}</span>
                 {done[s.id] && (
-                  <span className="absolute right-1.5 top-1.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-guaranteed sm:static sm:h-4 sm:w-4">
+                  <span className="absolute right-1.5 top-1.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-guaranteed sm:-right-1 sm:-top-1 sm:h-4 sm:w-4">
                     <Check size={10} strokeWidth={3} className="text-white" />
                   </span>
                 )}
@@ -70,7 +71,7 @@ export default function Header({ page, onNavigate, done, onReset }) {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
           <LangSwitch />
           <ThemeSwitch />
           <button onClick={onReset} aria-label={t('reset')} title={t('reset')}
