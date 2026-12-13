@@ -17,8 +17,11 @@ pages = {
         st.Page("pages/1_board.py", title="Surplus board (14:00)"),
         st.Page("pages/3_evening.py", title="Evening count"),
     ],
-    "Buyer": [st.Page("pages/2_marketplace.py", title="Marketplace")],
+    "Buyer": [
+        st.Page("pages/0_marketplace_demo.py", title="Marketplace (look test)"),
+        st.Page("pages/2_marketplace.py", title="Marketplace"),
+    ],
     "Results": [st.Page("pages/4_results.py", title="Net value")],
 }
 
-st.navigation(pages[role]).run()
+st.navigation(pages[role], position="top").run()
