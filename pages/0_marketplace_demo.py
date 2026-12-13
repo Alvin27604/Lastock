@@ -1,7 +1,7 @@
 """Marketplace look test: can Streamlit look like a real marketplace?
 
 Throwaway test page built to decide between Streamlit and a JS stack.
-If we keep Streamlit, Alvin can take this over as the base for spec 1.2.
+If we keep Streamlit, this becomes the base for spec 1.2.
 """
 
 import streamlit as st

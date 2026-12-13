@@ -1,4 +1,4 @@
-"""Marketplace, buyer view. Placeholder (owner: Alvin). Spec 1.2."""
+"""Marketplace, buyer view. Placeholder (owner: Ishaan, design: Alvin). Spec 1.2."""
 
 import streamlit as st
 

@@ -1,4 +1,4 @@
-"""Surplus board, store view at 14:00. Placeholder (owner: Alvin). Spec 1.1."""
+"""Surplus board, store view at 14:00. Placeholder (owner: Ishaan, design: Alvin). Spec 1.1."""
 
 import streamlit as st
 

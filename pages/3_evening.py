@@ -1,4 +1,4 @@
-"""Evening count and allocation, store view. Placeholder (owner: Alvin). Spec 1.3."""
+"""Evening count and allocation, store view. Placeholder (owner: Ishaan, design: Alvin). Spec 1.3."""
 
 import streamlit as st
 

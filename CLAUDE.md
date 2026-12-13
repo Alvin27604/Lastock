@@ -1,6 +1,6 @@
 # CLAUDE.md: ラストック prototype
 
-Stable rules for this project. Two people build it, each with their own Claude Code session, and both sessions read this file. The full spec (screens, data, functions, business rules) is in `docs/spec.md`.
+Stable rules for this project. Two people work on it, each with their own Claude Code session, and both sessions read this file. The full spec (screens, data, functions, business rules) is in `docs/spec.md`.
 
 ## Project
 NextGen Hackacase 2026, Day 2 prototype for Case 02 (food waste at the fictional supermarket chain Yamabuki). The judges need a working primary user journey tied to the business model; simulated data and mock integrations are allowed.
@@ -13,14 +13,14 @@ NextGen Hackacase 2026, Day 2 prototype for Case 02 (food waste at the fictional
 - Forecasts and AI wording are computed ahead of time and saved as CSV in `data/`. The app only reads them.
 - Pages never contain business logic. They call functions in `src/lastock/` (see `docs/spec.md`).
 
-## Ownership
-| Owner | Files |
-|---|---|
-| Ishaan | `src/lastock/`, `data/`, `tests/` |
-| Alvin | `app.py`, `pages/`, `.streamlit/`, `assets/` |
-| Shared (agree first) | `CLAUDE.md`, `docs/spec.md`, `pyproject.toml`, `uv.lock` |
+## Team
+Two people work on this repo, each with their own Claude Code session.
+- **Ishaan** writes most of the code: data, forecast, business logic, app and pages.
+- **Alvin** works on the visual design of the front end: layout, colours, fonts, CSS, images (mainly `.streamlit/config.toml` and `assets/`).
 
-- Do not edit the other person's files. Ask them instead.
+Because both push to the same repo:
+- Pull before starting work, and commit small changes often.
+- Check before changing something the other person is working on, especially page styling and the theme.
 - Function names, arguments and return columns in `docs/spec.md` are fixed. Change them only after both agree, and update the spec in the same commit.
 - CSV columns in `data/` are fixed. New columns may be added; existing ones are not renamed or removed.
 - Before `uv add`: pull first, then commit and push straight after.

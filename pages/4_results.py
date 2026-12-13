@@ -1,4 +1,4 @@
-"""Net value: today and the pilot projection. Placeholder (owner: Alvin). Spec 1.4."""
+"""Net value: today and the pilot projection. Placeholder (owner: Ishaan, design: Alvin). Spec 1.4."""
 
 import streamlit as st
 
