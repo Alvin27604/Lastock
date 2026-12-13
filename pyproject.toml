@@ -11,6 +11,8 @@ dependencies = [
     "scikit-learn>=1.5",
     "openai>=1.40",
     "python-dotenv>=1.0",
+    "fastapi>=0.168.0",
+    "uvicorn>=0.56.0",
 ]
 
 [dependency-groups]

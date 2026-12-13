@@ -112,3 +112,95 @@ Example: 10 kg sold at ¥200/kg at one store. Spend ¥2,000, store keeps ¥1,700
 - Extras and shortfalls are filled in reservation order. Pro rata is the alternative.
 - Donated kg also avoid disposal (¥95/kg). The deck counts only sold kg, so `net_value` excludes donations for now.
 - Today's prices use item list prices and buyer rules, so the average ¥/kg will differ from the deck's ¥200 blend. The pilot projection uses ¥200 so it matches the deck.
+
+## 6. API for the React frontend (FastAPI)
+
+Base path `/api`. The API runs on http://localhost:8000; the Vite dev server forwards `/api` there, so the frontend calls relative paths such as `fetch("/api/stores")`. Interactive docs: http://localhost:8000/docs.
+
+Conventions: JSON in and out; kg as numbers with one decimal; yen as whole numbers; `buyer_type` is `"restaurant"` or `"processor"`; errors return HTTP 400 with `{"detail": "message"}`. State lives in memory and is cleared by `POST /api/reset`.
+
+### 6.1 Stores
+`GET /api/stores`
+```json
+[{"store_id": "S1", "name": "Yamabuki Umeda", "area": "Osaka"}]
+```
+
+### 6.2 Surplus board (screen 1)
+`GET /api/board?store_id=S1`
+```json
+{
+  "date": "2026-12-11", "rain": true, "temp_c": 9,
+  "store": {"store_id": "S1", "name": "Yamabuki Umeda", "area": "Osaka"},
+  "published": false,
+  "rows": [
+    {"item_id": "I01", "name": "Lettuce", "category": "produce", "list_price_per_kg": 400,
+     "on_hand_kg": 4.4, "expected_surplus_kg": 1.2, "guaranteed_kg": 0.8,
+     "reason": "Rain forecast: fewer shoppers this afternoon, lettuce surplus likely."}
+  ]
+}
+```
+`reason` is the AI wording when available, otherwise the template text.
+
+`POST /api/listings/publish` with `{"store_ids": ["S1"]}`
+returns `{"published_store_ids": ["S1"]}` (all stores published so far).
+
+### 6.3 Marketplace (screen 2)
+`GET /api/listings?buyer_type=restaurant&after_1600=false`
+Only items from published stores.
+```json
+[
+  {"store_id": "S1", "store_name": "Yamabuki Umeda", "item_id": "I01", "name": "Lettuce",
+   "category": "produce", "list_price_per_kg": 400, "price_per_kg": 200,
+   "guaranteed_left_kg": 0.8, "expected_surplus_kg": 1.2,
+   "reason": "Rain forecast: fewer shoppers this afternoon, lettuce surplus likely."}
+]
+```
+
+`POST /api/reservations` with
+```json
+{"buyer": "Trattoria Kita", "buyer_type": "restaurant", "store_id": "S1", "item_id": "I01",
+ "guaranteed_kg": 0.8, "extra_kg": 0.5}
+```
+returns the saved reservation with its `order` number and `price_per_kg` and `estimated_cost`. Returns 400 if `guaranteed_kg` is more than `guaranteed_left_kg`.
+
+`GET /api/reservations` (optional `?buyer=Trattoria%20Kita`) returns the list of saved reservations in the same shape.
+
+### 6.4 Evening count (screen 3)
+`GET /api/evening?store_id=S1`
+```json
+[{"item_id": "I01", "name": "Lettuce", "actual_surplus_kg": 1.3,
+  "reserved_guaranteed_kg": 0.8, "reserved_extra_kg": 0.5}]
+```
+`actual_surplus_kg` is the prefilled count; the user may change it.
+
+`POST /api/evening/confirm` with
+```json
+{"store_id": "S1", "counts": [{"item_id": "I01", "actual_surplus_kg": 1.3}]}
+```
+returns
+```json
+{
+  "allocation": [
+    {"store_id": "S1", "item_id": "I01", "buyer": "Trattoria Kita", "buyer_type": "restaurant", "kind": "guaranteed", "kg": 0.8},
+    {"store_id": "S1", "item_id": "I01", "buyer": "Trattoria Kita", "buyer_type": "restaurant", "kind": "extra", "kg": 0.5}
+  ],
+  "fill_rate": 1.0,
+  "missed_guarantees": []
+}
+```
+`fill_rate` is guaranteed kg delivered divided by guaranteed kg reserved (pilot target ≥ 0.8). `kind` is `guaranteed`, `extra` or `donation`.
+
+### 6.5 Net value (screen 4)
+`GET /api/net-value`
+```json
+{
+  "today": {"kg_sold": 1.3, "kg_donated": 0.0, "buyer_spend": 260, "store_revenue": 221,
+            "commission": 39, "disposal_avoided": 124, "staff_cost": 583, "net_value": -238},
+  "pilot": {"stores": 5, "days": 84, "kg_sold": 2100, "store_value_per_kg": 265,
+            "store_value": 556500, "staff_cost": 245000, "net_value": 311500}
+}
+```
+`today` is `null` until an evening count has been confirmed. Numbers are illustrative.
+
+### 6.6 Reset
+`POST /api/reset` clears published listings, reservations and allocations. Returns `{"ok": true}`.
