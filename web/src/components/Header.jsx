@@ -1,48 +1,49 @@
-import { RotateCcw } from 'lucide-react'
+import { BarChart3, Check, ClipboardList, Package, RotateCcw, ShoppingBag } from 'lucide-react'
 
 export const STEPS = [
-  { id: 'board', time: '14:00', label: 'Surplus board', role: 'Store' },
-  { id: 'marketplace', time: 'From 14:00', label: 'Marketplace', role: 'Buyer' },
-  { id: 'evening', time: 'Closing', label: 'Evening count', role: 'Store' },
-  { id: 'results', time: 'Pickup 08:00', label: 'Net value', role: 'Results' },
+  { id: 'board', time: '14:00', label: 'Surplus board', role: 'Store', icon: Package },
+  { id: 'marketplace', time: 'From 14:00', label: 'Marketplace', role: 'Buyer', icon: ShoppingBag },
+  { id: 'evening', time: 'Closing', label: 'Evening count', role: 'Store', icon: ClipboardList },
+  { id: 'results', time: 'Pickup 08:00', label: 'Net value', role: 'Results', icon: BarChart3 },
 ]
 
-// The demo day as a timeline. Done steps fill in; the current one is marked.
+// Dark green top bar. The four steps of the demo day are pills; done steps get a check.
 export default function Header({ page, onNavigate, done, onReset }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-8 gap-y-3 px-4 py-3 sm:px-6">
-        <button onClick={() => onNavigate('marketplace')} className="shrink-0" aria-label="ラストック home">
-          <img src="/logo.png" alt="ラストック rasutokku" className="h-9 w-auto sm:h-10" />
+    <header className="sticky top-0 z-40 bg-forest text-cream shadow-[0_1px_0_rgba(0,0,0,.2)]">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
+        <button onClick={() => onNavigate('marketplace')} className="flex shrink-0 items-center gap-5" aria-label="ラストック home">
+          <img src="/logo-light.png" alt="ラストック rasutokku" className="h-9 w-auto sm:h-10" />
+          <span className="hidden border-l border-cream/25 pl-5 text-left text-[14px] leading-snug text-cream/85 xl:block">
+            Tomorrow’s surplus,<br />sold today.
+          </span>
         </button>
 
-        <nav className="order-3 grid w-full grid-cols-4 items-start lg:order-none lg:flex lg:w-auto lg:flex-1" aria-label="Demo day">
-          {STEPS.map((s, i) => {
+        <nav className="order-3 grid w-full grid-cols-4 gap-1 lg:order-none lg:flex lg:w-auto lg:flex-1 lg:justify-center lg:gap-1 xl:gap-2"
+          aria-label="Demo day">
+          {STEPS.map((s) => {
             const here = s.id === page
-            const isDone = done[s.id]
+            const Icon = s.icon
             return (
               <button key={s.id} onClick={() => onNavigate(s.id)} aria-current={here ? 'page' : undefined}
-                className="group flex min-w-0 flex-col self-start pr-2 text-left lg:w-40 lg:flex-none">
-                <span className="num block truncate text-[11px] text-muted sm:text-xs">{s.time}</span>
-                <span className="relative my-1.5 block h-2.5">
-                  {i < STEPS.length - 1 && (
-                    <span className={`absolute left-2 right-0 top-1/2 h-px -translate-y-1/2 ${isDone ? 'bg-forest' : 'bg-line'}`} />
-                  )}
-                  <span className={`absolute left-0 top-0 h-2.5 w-2.5 rounded-full border transition-colors ${here
-                    ? 'border-vermilion bg-vermilion ring-4 ring-vermilion/15'
-                    : isDone ? 'border-forest bg-forest' : 'border-[#C9C6B8] bg-cream'}`} />
-                </span>
-                <span className={`block text-[12px] leading-tight sm:text-[15px] ${here ? 'font-semibold' : 'text-forest/80 group-hover:text-forest'}`}>
-                  {s.label}
-                </span>
-                <span className="hidden text-xs text-muted sm:block">{s.role}</span>
+                title={`${s.time}, ${s.role}`}
+                className={`relative flex min-w-0 flex-col items-center gap-1 rounded-2xl px-2 py-2 text-[12px] transition-colors
+                  sm:flex-row sm:justify-center sm:gap-2 sm:rounded-full sm:px-4 sm:text-[15px]
+                  ${here ? 'bg-forest-2 font-semibold text-white ring-1 ring-cream/10' : 'text-cream/80 hover:bg-white/5 hover:text-white'}`}>
+                <Icon size={18} strokeWidth={1.75} className="shrink-0" />
+                <span className="truncate lg:overflow-visible lg:whitespace-nowrap">{s.label}</span>
+                {done[s.id] && (
+                  <span className="absolute right-1.5 top-1.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-guaranteed sm:static sm:h-4 sm:w-4">
+                    <Check size={10} strokeWidth={3} className="text-white" />
+                  </span>
+                )}
               </button>
             )
           })}
         </nav>
 
         <button onClick={onReset}
-          className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-muted transition-colors hover:bg-forest/5 hover:text-forest lg:ml-0">
+          className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-cream/75 transition-colors hover:bg-white/5 hover:text-white lg:ml-0">
           <RotateCcw size={15} /> Reset demo
         </button>
       </div>

@@ -20,9 +20,9 @@ export function Photo({ itemId, name, category, className = '', iconSize = 44 })
     )
   }
   return (
-    <div className={`overflow-hidden ${loaded ? '' : 'shimmer'} ${className}`}>
+    <div className={`relative overflow-hidden ${loaded ? '' : 'shimmer'} ${className}`}>
       <img src={`/img/${itemId}.jpg`} alt={name} loading="lazy" onLoad={() => setLoaded(true)}
-        className={`h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.035] ${loaded ? 'opacity-100' : 'opacity-0'}`} />
+        className={`absolute inset-0 h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.035] ${loaded ? 'opacity-100' : 'opacity-0'}`} />
     </div>
   )
 }
