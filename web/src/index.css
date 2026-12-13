@@ -13,7 +13,7 @@
   --color-vermilion: #C2412D;
   --color-salmon: #F2A08F;
   --color-guaranteed: #3A9A6A;
-  --color-expected: #BCD8B6;
+  --color-expected: #F2A08F;
   --color-insight: #F0F3EB;
   --color-insight-ink: #2F6B4F;
   --color-donation: #D9B76A;
@@ -27,7 +27,7 @@
   --color-on-primary: #FFFFFF;
   --color-rule: #CFCBBD;
   --color-track: #EEECE3;
-  --color-track-2: #E2DFD2;
+  --color-track-2: #D3CEBF;
 
   --font-sans: "DM Sans", "Zen Kaku Gothic New", system-ui, sans-serif;
   --font-display: "Zen Kaku Gothic New", "DM Sans", sans-serif;
@@ -44,14 +44,14 @@
   --color-insight: #1B2D27;
   --color-insight-ink: #8BCDA8;
   --color-guaranteed: #4DB07E;
-  --color-expected: #3E6550;
+  --color-expected: #E9937F;
   --color-donation: #C9A85C;
   --color-primary: #DCE9E0;
   --color-primary-hover: #C5DACC;
   --color-on-primary: #0E1A17;
   --color-rule: #3A4E47;
   --color-track: #1F302A;
-  --color-track-2: #2C413A;
+  --color-track-2: #4A5C56;
   color-scheme: dark;
 }
 
@@ -98,7 +98,7 @@
   cursor: pointer;
 }
 .lt-pin--hover { background: var(--color-expected); color: #122F29; transform: scale(1.06); }
-.dark .lt-pin--hover { color: var(--color-ink); }
+.dark .lt-pin--hover { color: #122F29; }
 .lt-pin--selected {
   background: var(--color-primary); color: var(--color-on-primary); transform: scale(1.1);
   box-shadow: 0 6px 18px -4px rgba(18, 47, 41, .55);

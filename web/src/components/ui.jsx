@@ -28,7 +28,7 @@ export function Photo({ itemId, name, category, className = '', iconSize = 44 })
   )
 }
 
-// Two-tone bar: dark green = guaranteed, sage = the rest of the expected surplus.
+// Two-tone bar: green = guaranteed, salmon = the rest of the expected surplus.
 export function AvailabilityBar({ guaranteed, expected, compact = false }) {
   const { t } = usePrefs()
   const share = expected > 0 ? Math.min(guaranteed / expected, 1) : 0
