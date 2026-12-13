@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Banana, Beef, ChevronDown, Croissant, Drumstick, Fish, Leaf, Salad, Sparkles, Wheat, X } from 'lucide-react'
 
 // Photos that exist in public/img/<item_id>.jpg. Items without one get a designed tile.
-const PHOTOS = new Set(['I01', 'I02', 'I04', 'I05'])
+const PHOTOS = new Set(['I01', 'I02', 'I03', 'I04', 'I05', 'I06', 'I07', 'I08', 'I09', 'I10'])
 const TILE_ICON = { I01: Salad, I03: Leaf, I04: Banana, I05: Wheat, I06: Croissant, I07: Drumstick,
   I08: Beef, I09: Fish, I10: Fish }
 const TILE_TONE = { produce: '#E6EDDC', bakery: '#F1E6D2', meat: '#F2E1DA', seafood: '#DFE8EA' }
@@ -20,9 +20,9 @@ export function Photo({ itemId, name, category, className = '', iconSize = 44 })
     )
   }
   return (
-    <div className={`overflow-hidden ${loaded ? '' : 'shimmer'} ${className}`}>
+    <div className={`relative overflow-hidden ${loaded ? '' : 'shimmer'} ${className}`}>
       <img src={`/img/${itemId}.jpg`} alt={name} loading="lazy" onLoad={() => setLoaded(true)}
-        className={`h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.035] ${loaded ? 'opacity-100' : 'opacity-0'}`} />
+        className={`absolute inset-0 h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.035] ${loaded ? 'opacity-100' : 'opacity-0'}`} />
     </div>
   )
 }

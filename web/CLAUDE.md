@@ -38,6 +38,6 @@ Rules for the React frontend. The root `CLAUDE.md` still applies (terms, no em d
 - Tokens live in `src/index.css` (`@theme`): forest `#13302A`, cream `#F7F5EE`, vermilion `#C2412D` (sparingly: current timeline step, price-drop sticker), salmon `#F2A08F`.
 - Fonts: Zen Kaku Gothic New for headings (`font-display`), DM Sans for everything else. Numbers use the `num` class (tabular figures).
 - Shared pieces are in `src/components/ui.jsx` (Photo, AvailabilityBar, Insight, Button, Select, Pills, Segmented, Dialog, PageHead, Empty, Skeleton). Reuse them before adding new ones.
-- Photos: `public/img/<item_id>.jpg`, 16:9, warm neutral background. Add the id to `PHOTOS` in `ui.jsx`; items without a photo get a tinted tile with a Lucide icon. I01, I02, I04, I05 are cropped from the approved mockup; I03 and I06 to I10 still need photos.
+- Photos: `public/img/<item_id>.jpg`, 16:9, warm neutral background. Add the id to `PHOTOS` in `ui.jsx`; items without a photo get a tinted tile with a Lucide icon. All ten items have photos. I01, I02, I04, I05 are cropped from the approved mockup; I03 and I06 to I10 are cut from one generated 3x2 grid and widened to 16:9 with their own background.
 - Motion: only image zoom on card hover, button colour transitions, dialog fade, loading shimmer. All off under `prefers-reduced-motion`.
 - Responsive: cards 1 column on phones, 2 on tablets, 3 to 4 on desktop. Check 390, 820 and 1440 px wide before committing.
