@@ -12,6 +12,13 @@
       rel="stylesheet"
     />
     <title>ラストック</title>
+      <script>
+      try {
+        var t = localStorage.getItem('lastock.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (t === 'dark') document.documentElement.classList.add('dark');
+        document.documentElement.lang = localStorage.getItem('lastock.lang') || 'en';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
