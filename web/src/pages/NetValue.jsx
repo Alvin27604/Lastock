@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { api } from '../api.js'
 import { Button, Empty, PageHead, Skeleton } from '../components/ui.jsx'
-import { demoDay, kg, pct, yen } from '../lib/format.js'
+import { kg, pct, yen } from '../lib/format.js'
+
+// Pitch deck headline figures, shown next to the model for comparison.
+const DECK = { kg_sold: '≈ 2 t', net_value: '≈ ¥0.3m' }
+// Show a rate only when the API sends it.
+const rate = (label, value, fmt) => (value == null ? label : `${label}, ${fmt(value)}`)
 
 function Line({ label, value, strong, rule }) {
   return (
@@ -16,18 +21,17 @@ function Line({ label, value, strong, rule }) {
 
 // Today's result as a till receipt: every figure comes from the API.
 function Receipt({ t }) {
-  const where = t.stores === 1 ? '1 store' : `${t.stores} stores`
   return (
     <div className="w-full max-w-md rounded-2xl border border-line bg-white px-6 pb-5 pt-6 text-[15px] sm:px-7">
       <div className="mb-4 text-center">
         <img src="/logo.png" alt="ラストック" className="mx-auto h-7 w-auto" />
-        <p className="mt-2 text-[13px] text-muted">{where}, {demoDay(t.date)}</p>
+        <p className="mt-2 text-[13px] text-muted">Today&rsquo;s evening count</p>
       </div>
       <Line label={`Sales to buyers, ${kg(t.kg_sold)}`} value={yen(t.buyer_spend)} />
-      <Line label={`Commission to ラストック, ${pct(t.commission_rate)}`} value={yen(-t.commission)} />
-      <Line label={`Store keeps, ${pct(1 - t.commission_rate)}`} value={yen(t.store_revenue)} rule="dashed" />
-      <Line label={`Disposal avoided, ¥${t.disposal_cost_per_kg}/kg`} value={yen(t.disposal_avoided)} />
-      <Line label={`Staff time, ${t.staff_min_per_day} min per store`} value={yen(-t.staff_cost)} />
+      <Line label={rate('Commission to ラストック', t.commission_rate, pct)} value={yen(-t.commission)} />
+      <Line label="Store keeps" value={yen(t.store_revenue)} rule="dashed" />
+      <Line label={rate('Disposal avoided', t.disposal_cost_per_kg, (v) => `¥${v}/kg`)} value={yen(t.disposal_avoided)} />
+      <Line label={rate('Staff time', t.staff_min_per_day, (v) => `${v} min per store`)} value={yen(-t.staff_cost)} />
       <Line label="Net value" value={yen(t.net_value)} strong rule="total" />
       <p className="mt-4 text-center text-[13px] text-muted">Free to join. ラストック earns only when the store sells.</p>
     </div>
@@ -36,16 +40,16 @@ function Receipt({ t }) {
 
 function Pilot({ p }) {
   const rows = [
-    ['Surplus sold', `${(p.kg_sold / 1000).toFixed(1)} t`, `≈ ${p.deck.kg_sold / 1000} t`],
+    ['Surplus sold', `${(p.kg_sold / 1000).toFixed(1)} t`, DECK.kg_sold],
     ['Value to the store per kg', yen(p.store_value_per_kg), null],
     ['Staff time over the pilot', yen(-p.staff_cost), null],
-    ['Net value over the pilot', `¥${(p.net_value / 1e6).toFixed(2)}m`, `≈ ¥${p.deck.net_value / 1e6}m`],
+    ['Net value over the pilot', `¥${(p.net_value / 1e6).toFixed(2)}m`, DECK.net_value],
   ]
   return (
     <section className="mt-14">
       <h2 className="font-display text-2xl font-bold">The {p.stores}-store pilot, {p.days / 7} weeks</h2>
       <p className="mt-1.5 text-[15px] text-muted">
-        At {p.kg_per_store_per_day} kg sold per store per day and ¥{p.price_per_kg}/kg, using the same arithmetic as the pitch deck.
+        {p.stores} stores over {p.days} days, using the same assumptions and arithmetic as the pitch deck.
       </p>
       <div className="mt-5 max-w-2xl overflow-hidden rounded-2xl border border-line bg-white">
         <table className="w-full text-[15px]">
@@ -88,15 +92,15 @@ export default function NetValue({ onNavigate }) {
       ) : (
         <>
           <PageHead title="Net value">
-            Today {t.stores === 1 ? '1 store' : `${t.stores} stores`} sold <b className="font-semibold text-forest">{kg(t.kg_sold)}</b> of
+            Today the stores sold <b className="font-semibold text-forest">{kg(t.kg_sold)}</b> of
             surplus and donated <b className="font-semibold text-forest">{kg(t.kg_donated)}</b>. Here is what that is worth to the store.
           </PageHead>
           <div className="flex flex-wrap items-start gap-x-12 gap-y-6">
             <Receipt t={t} />
             <div className="max-w-md space-y-4 pt-1 text-[15px] leading-relaxed text-muted">
-              <p><span className="font-medium text-forest">How to read it.</span> The store keeps {pct(1 - t.commission_rate)} of
-                every sale and no longer pays ¥{t.disposal_cost_per_kg} per kilogram to have surplus incinerated. The only cost
-                is {t.staff_min_per_day} minutes of staff time a day for the 14:00 board and the evening count.</p>
+              <p><span className="font-medium text-forest">How to read it.</span> The store keeps most of every sale after
+                the ラストック commission, and no longer pays to have the surplus incinerated. The only cost is a few minutes of
+                staff time a day for the 14:00 board and the evening count.</p>
               {t.kg_donated > 0 && <p>{kg(t.kg_donated)} went to donation. It avoids disposal too, but the deck counts only sold
                 kilograms, so it is left out of the net value.</p>}
               <Button variant="ghost" className="-ml-3" onClick={() => onNavigate('marketplace')}>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ArrowRight, Minus, Plus } from 'lucide-react'
-import { api } from '../api.js'
+import { api, BUYERS } from '../api.js'
 import ProductCard, { CardSkeleton } from '../components/ProductCard.jsx'
 import { Button, Dialog, Empty, Photo, Pills, Segmented, Select } from '../components/ui.jsx'
 import { chainBranch, kg, yen } from '../lib/format.js'
@@ -122,8 +122,7 @@ function MyReservations({ data, buyer, onNavigate }) {
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
             <p className="max-w-2xl text-[15px] text-muted">
-              <span className="font-medium text-forest">{kg(data.guaranteed_kg)} guaranteed and {kg(data.extra_kg)} extra,
-              about {yen(data.estimated_cost)}.</span> Extra kilograms are filled only if the evening count allows,
+              <span className="font-medium text-forest">{kg(data.guaranteed_kg)} guaranteed and {kg(data.extra_kg)} extra.</span> Extra kilograms are filled only if the evening count allows,
               so the final bill can be lower.
             </p>
             <Button variant="secondary" onClick={() => onNavigate('evening')}>
@@ -137,7 +136,7 @@ function MyReservations({ data, buyer, onNavigate }) {
 }
 
 export default function Marketplace({ onNavigate, onChanged, toast }) {
-  const [buyers, setBuyers] = useState([])
+  const buyers = BUYERS
   const [buyer, setBuyer] = useState('Trattoria Kita')
   const [clock, setClock] = useState('14:00')
   const [category, setCategory] = useState('all')
@@ -148,7 +147,6 @@ export default function Marketplace({ onNavigate, onChanged, toast }) {
   const [reserving, setReserving] = useState(null)
 
   const buyerType = buyers.find((b) => b.buyer === buyer)?.buyer_type ?? 'restaurant'
-  useEffect(() => { api.buyers().then(setBuyers) }, [])
   const load = useCallback(() => {
     api.listings(buyerType, clock === '16:00').then(setData)
     api.reservations(buyer).then(setMine)
@@ -164,8 +162,13 @@ export default function Marketplace({ onNavigate, onChanged, toast }) {
   }, [data, category, store, sort])
 
   async function confirm(listing, g, e) {
-    await api.reserve({ buyer, buyer_type: buyerType, store_id: listing.store_id, item_id: listing.item_id,
-      guaranteed_kg: g, extra_kg: e, after_1600: clock === '16:00' })
+    try {
+      await api.reserve({ buyer, buyer_type: buyerType, store_id: listing.store_id, item_id: listing.item_id,
+        guaranteed_kg: g, extra_kg: e })
+    } catch (err) {
+      toast(`Not reserved: ${err.message}`)
+      return
+    }
     setReserving(null)
     toast(`Reserved ${kg(g + e)} ${listing.name.toLowerCase()} from ${listing.store_name}`)
     load(); onChanged()

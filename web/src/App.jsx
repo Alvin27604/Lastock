@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, CircleAlert } from 'lucide-react'
 import { api } from './api.js'
 import Header, { STEPS } from './components/Header.jsx'
 import Board from './pages/Board.jsx'
@@ -41,7 +41,7 @@ export default function App() {
   const done = {
     board: !!status?.published_store_ids.length,
     marketplace: !!status?.reservation_count,
-    evening: !!status?.counted_store_ids.length,
+    evening: !!status?.counted,
     results: false,
   }
   const Page = PAGES[page]
@@ -56,7 +56,7 @@ export default function App() {
       {message && (
         <div role="status" className="fade-in fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2
           rounded-full bg-forest px-5 py-3 text-[15px] text-white shadow-lg">
-          <CheckCircle2 size={17} className="text-expected" /> {message}
+          {message.startsWith('Not ') ? <CircleAlert size={17} className="text-salmon" /> : <CheckCircle2 size={17} className="text-expected" />} {message}
         </div>
       )}
     </div>

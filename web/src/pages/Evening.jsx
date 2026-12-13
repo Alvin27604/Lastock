@@ -28,7 +28,7 @@ function Result({ result, items, onNavigate }) {
         <div><dd className="num text-3xl font-semibold">{kg(result.kg_donated)}</dd><dt className="text-sm text-muted">to donation</dt></div>
         {result.fill_rate !== null && (
           <div><dd className={`num text-3xl font-semibold ${ok ? 'text-guaranteed' : 'text-vermilion'}`}>{pct(result.fill_rate)}</dd>
-            <dt className="text-sm text-muted">of reserved kg filled, target {pct(result.fill_target)}</dt></div>
+            <dt className="text-sm text-muted">of guaranteed kg delivered, target {pct(result.fill_target)}</dt></div>
         )}
       </dl>
 
@@ -96,7 +96,7 @@ export default function Evening({ onNavigate, onChanged, toast, storeId, setStor
 
   async function confirm() {
     setBusy(true)
-    const result = await api.confirmCount(storeId, data.items.map((i) => ({ item_id: i.item_id, actual_surplus_kg: Number(counts[i.item_id]) || 0 })))
+    const result = await api.confirmCount(storeId, data.items.map((i) => ({ item_id: i.item_id, actual_surplus_kg: Number(counts[i.item_id]) || 0 })), data.items)
     setData({ ...data, result }); setBusy(false)
     toast(`Count confirmed for ${data.store_name}`); onChanged()
   }

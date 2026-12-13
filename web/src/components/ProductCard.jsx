@@ -14,7 +14,7 @@ function Sticker({ listing, buyerType }) {
   return (
     <div className={`absolute left-3 top-3 flex h-[54px] w-[54px] -rotate-6 flex-col items-center justify-center
       rounded-full border-2 border-white/90 leading-none shadow-sm
-      ${listing.price_dropped ? 'bg-vermilion text-white' : 'bg-white/95 text-vermilion'}`}
+      ${buyerType === 'restaurant' && listing.price_per_kg < listing.list_price_per_kg / 2 ? 'bg-vermilion text-white' : 'bg-white/95 text-vermilion'}`}
       title={small}>
       <span className="font-display text-[15px] font-black tracking-wide">{big}</span>
       <span className="mt-0.5 text-[8.5px] font-semibold">{small}</span>
