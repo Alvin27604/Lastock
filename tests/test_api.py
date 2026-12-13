@@ -72,6 +72,9 @@ def test_full_journey():
     nv = client.get("/api/net-value").json()
     assert nv["today"]["kg_sold"] == pytest.approx(0.7)
     assert nv["pilot"]["net_value"] == 311500  # deck: about 0.3m yen
+    assert nv["today"]["commission_rate"] == 0.15
+    assert nv["today"]["disposal_cost_per_kg"] == 95 and nv["today"]["staff_min_per_day"] == 25
+    assert nv["today"]["date"] == "2026-12-11"
 
 
 def test_net_value_before_count():

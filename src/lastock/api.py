@@ -13,7 +13,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from lastock import data, logic, menu_fit
+from lastock import config, data, logic, menu_fit
 
 app = FastAPI(title="Lastock API", version="0.1.0")
 
@@ -275,6 +275,13 @@ def get_net_value() -> dict:
     if allocs:
         v = logic.day_net_value(pd.concat(allocs, ignore_index=True), ITEMS)
         today = {k: (_kg(x) if k.startswith("kg") else _yen(x)) for k, x in v.items()}
+        # The rates behind the numbers, so the receipt can print them
+        today.update({
+            "commission_rate": config.COMMISSION,
+            "disposal_cost_per_kg": config.DISPOSAL_COST_PER_KG,
+            "staff_min_per_day": config.STAFF_MIN_PER_DAY,
+            "date": str(BOARD["date"].iloc[0]),
+        })
     p = logic.pilot_projection()
     pilot = {k: (int(x) if k in ("stores", "days") else _yen(x)) for k, x in p.items()}
     return {"today": today, "pilot": pilot}

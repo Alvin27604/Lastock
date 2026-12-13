@@ -205,7 +205,7 @@ returns
             "store_value": 556500, "staff_cost": 245000, "net_value": 311500}
 }
 ```
-`today` is `null` until an evening count has been confirmed. Numbers are illustrative.
+`today` is `null` until an evening count has been confirmed. Numbers are illustrative. `today` also carries the rates behind the numbers: `commission_rate` (0.15), `disposal_cost_per_kg` (95), `staff_min_per_day` (25) and `date` (the demo day).
 
 ### 6.6 Reset
 `POST /api/reset` clears published listings, reservations and allocations. Returns `{"ok": true}`.
