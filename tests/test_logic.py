@@ -87,6 +87,7 @@ def test_net_value_spec_example():
     v = logic.day_net_value(alloc, data.load_items())
     assert v["buyer_spend"] == 2000 and v["store_revenue"] == 1700 and v["commission"] == 300
     assert v["disposal_avoided"] == 950
+    assert v["store_gains"] == 2650  # 1,700 kept + 950 disposal, before staff time
     assert v["net_value"] == pytest.approx(2066.67, abs=0.01)
 
 

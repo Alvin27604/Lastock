@@ -29,7 +29,7 @@ flowchart LR
 | Surplus board (14:00) | Store | Expected and guaranteed kg per item, with the reason, then publish to the marketplace |
 | Marketplace | Buyer | Listings priced for restaurants or processors, **menu fit by AI**, store map, reserve guaranteed + extra kg |
 | Evening count | Store | Enter the real count; surplus is allocated and missed guarantees are flagged |
-| Net value | Store | What the store gained today, and the 12-week pilot projection |
+| Store gains | Store | What the store gained today, and the 12-week pilot projection |
 
 The app has an English / 日本語 switch and a light / dark mode.
 
@@ -47,7 +47,7 @@ The same surplus gets a different recommendation for each buyer. Results for the
 ```mermaid
 flowchart TB
     UI["Frontend<br/>React + Vite + Tailwind<br/>(web/)"] -- "fetch /api/..." --> API["FastAPI<br/>(src/lastock/api.py)"]
-    API --> LOGIC["Business logic in Python<br/>pricing · allocation · net value<br/>(src/lastock/logic.py)"]
+    API --> LOGIC["Business logic in Python<br/>pricing · allocation · store gains<br/>(src/lastock/logic.py)"]
     API --> DATA["Simulated data<br/>CSV + JSON (data/)"]
     SCRIPT["scripts/menu_fit.py"] -- "one call per buyer" --> AIAND["ai& · GLM"]
     SCRIPT --> DATA
@@ -70,9 +70,9 @@ flowchart TB
 
 Example: lettuce counted at 1.8 kg, with two buyers who reserved 1.5 kg and 0.5 kg guaranteed. The first gets 1.5 kg, the second 0.3 kg, and the 0.2 kg shortfall is flagged. The fill rate is 90%, above the pilot target of 80%.
 
-**Net value for the store** = 85% of sales + ¥95/kg disposal avoided − staff time (25 min/day at ¥1,400/h).
+**Store gains** = 85% of sales + ¥95/kg disposal avoided. Staff time is not deducted: the 14:00 board and evening count take a few minutes of work that stores already do today for evening markdowns.
 
-**Pilot projection** (5 stores, 12 weeks, 5 kg/store/day at ¥200/kg): 2.1 t sold, ¥265 of value per kg, about ¥0.3m net for the stores.
+**Pilot projection** (5 stores, 12 weeks, 5 kg/store/day at ¥200/kg): 2.1 t sold, ¥265 of value per kg, about ¥0.56m gained by the stores.
 
 ## Run it locally
 
@@ -91,7 +91,7 @@ npm run dev                                 # http://localhost:5173
 
 The precomputed AI results are in the repo, so no API key is needed to run the demo. To regenerate them or use live menu analysis, copy `.env.example` to `.env`, add an ai& key, and run `uv run python scripts/menu_fit.py`.
 
-Tests: `uv run pytest` (25 tests: pricing, the allocation waterfall, net value, the API journey and menu fit).
+Tests: `uv run pytest` (25 tests: pricing, the allocation waterfall, store gains, the API journey and menu fit).
 
 ## What is simulated
 

@@ -2,7 +2,7 @@
 export const STRINGS = {
   en: {
     // header
-    'step.board': 'Surplus board', 'step.marketplace': 'Marketplace', 'step.evening': 'Evening count', 'step.results': 'Net value',
+    'step.board': 'Surplus board', 'step.marketplace': 'Marketplace', 'step.evening': 'Evening count', 'step.results': 'Store gains',
     'time.board': '14:00', 'time.marketplace': 'From 14:00', 'time.evening': 'Closing', 'time.results': 'Pickup 08:00',
     'role.board': 'Store', 'role.marketplace': 'Buyer', 'role.evening': 'Store', 'role.results': 'Results',
     'slogan.1': 'Tomorrow’s surplus,', 'slogan.2': 'sold today.',
@@ -71,9 +71,10 @@ export const STRINGS = {
     'result.buyer': 'Buyer', 'result.as': 'Filled as', 'result.kg': 'Kilograms', 'result.next': 'See what the store gained today',
 
     // net value
-    'net.title': 'Net value', 'net.receipt': 'Today’s evening count',
+    'net.title': 'Store gains', 'net.receipt': 'Today’s evening count',
     'net.sales': 'Sales to buyers, {kg}', 'net.commission': 'Commission to ラストック', 'net.keeps': 'Store keeps',
     'net.disposal': 'Disposal avoided', 'net.staff': 'Staff time', 'net.staffRate': '{v} min per store',
+    'net.gains': 'Store gains, before staff time', 'pilot.gains': 'Store gains over the pilot',
     'net.free': 'Free to join. ラストック earns only when the store sells.',
     'pilot.sold': 'Surplus sold', 'pilot.perKg': 'Value to the store per kg', 'pilot.staff': 'Staff time over the pilot',
     'pilot.net': 'Net value over the pilot', 'pilot.title': 'The {s}-store pilot, {w} weeks',
@@ -81,11 +82,11 @@ export const STRINGS = {
     'pilot.model': 'This model', 'pilot.deck': 'Pitch deck',
     'net.emptyLead': 'What the store gains from selling surplus through ラストック.',
     'net.emptyTitle': 'No evening count yet', 'net.emptyGo': 'Go to the evening count',
-    'net.emptyBody': 'Today’s net value appears once a store confirms its evening count. The pilot projection below works from the deck’s assumptions.',
+    'net.emptyBody': 'Today’s store gains appear once a store confirms its evening count. The pilot projection below works from the deck’s assumptions.',
     'net.lead': 'Today the stores sold {sold} of surplus and donated {don}. Here is what that is worth to the store.',
     'net.howTitle': 'How to read it.',
-    'net.how': 'The store keeps most of every sale after the ラストック commission, and no longer pays to have the surplus incinerated. The only cost is a few minutes of staff time a day for the 14:00 board and the evening count.',
-    'net.donated': '{kg} went to donation. It avoids disposal too, but the deck counts only sold kilograms, so it is left out of the net value.',
+    'net.how': 'The store keeps most of every sale after the ラストック commission, and no longer pays to have the surplus incinerated. The 14:00 board and the evening count take a few minutes of staff time, which replaces part of today’s evening markdown work.',
+    'net.donated': '{kg} went to donation. It avoids disposal too, but the deck counts only sold kilograms, so it is left out of the store gains.',
     'net.back': 'Back to the marketplace',
 
     // map and location
@@ -145,7 +146,7 @@ export const STRINGS = {
   },
 
   ja: {
-    'step.board': '余剰ボード', 'step.marketplace': 'マーケット', 'step.evening': '閉店カウント', 'step.results': '純価値',
+    'step.board': '余剰ボード', 'step.marketplace': 'マーケット', 'step.evening': '閉店カウント', 'step.results': '店舗の収益',
     'time.board': '14:00', 'time.marketplace': '14:00から', 'time.evening': '閉店時', 'time.results': '受取 08:00',
     'role.board': '店舗', 'role.marketplace': 'バイヤー', 'role.evening': '店舗', 'role.results': '結果',
     'slogan.1': '明日の余剰を、', 'slogan.2': '今日売る。',
@@ -207,11 +208,12 @@ export const STRINGS = {
     'toast.counted': '{store}のカウントを確定しました',
     'result.title': '明日の受取内容', 'result.buyers': 'バイヤーへ', 'result.donation': '寄付へ',
     'result.fill': '確約量の充足率（目標{t}）', 'result.below': '確約を下回りました',
-    'result.buyer': 'バイヤー', 'result.as': '区分', 'result.kg': '数量', 'result.next': '今日の店舗の純価値を見る',
+    'result.buyer': 'バイヤー', 'result.as': '区分', 'result.kg': '数量', 'result.next': '今日の店舗の収益を見る',
 
-    'net.title': '純価値', 'net.receipt': '本日の閉店カウント',
+    'net.title': '店舗の収益', 'net.receipt': '本日の閉店カウント',
     'net.sales': 'バイヤーへの販売　{kg}', 'net.commission': 'ラストック手数料', 'net.keeps': '店舗の取り分',
     'net.disposal': '回避した廃棄費用', 'net.staff': 'スタッフの作業時間', 'net.staffRate': '1店舗あたり{v}分',
+    'net.gains': '店舗の収益（人件費前）', 'pilot.gains': 'パイロット期間の店舗の収益',
     'net.free': '参加は無料。ラストックは店舗が販売したときだけ収益を得ます。',
     'pilot.sold': '販売した余剰', 'pilot.perKg': '1kgあたりの店舗の価値', 'pilot.staff': 'パイロット期間のスタッフ費用',
     'pilot.net': 'パイロット期間の純価値', 'pilot.title': '{s}店舗パイロット（{w}週間）',
@@ -219,11 +221,11 @@ export const STRINGS = {
     'pilot.model': 'このモデル', 'pilot.deck': 'ピッチ資料',
     'net.emptyLead': 'ラストックで余剰を販売して店舗が得る価値。',
     'net.emptyTitle': 'まだ閉店カウントがありません', 'net.emptyGo': '閉店カウントへ',
-    'net.emptyBody': '店舗が閉店カウントを確定すると、本日の純価値が表示されます。下のパイロット試算はピッチ資料の前提に基づいています。',
+    'net.emptyBody': '店舗が閉店カウントを確定すると、本日の店舗の収益が表示されます。下のパイロット試算はピッチ資料の前提に基づいています。',
     'net.lead': '本日、店舗は余剰{sold}を販売し、{don}を寄付しました。店舗にとっての価値は次のとおりです。',
     'net.howTitle': '見方',
-    'net.how': 'ラストックの手数料を差し引いても売上の大半は店舗に残り、余剰の焼却処分費用もかからなくなります。コストは14:00のボードと閉店カウントにかかる1日数分のスタッフ作業時間だけです。',
-    'net.donated': '{kg}は寄付に回りました。寄付も廃棄費用の削減になりますが、ピッチ資料では販売分のみを数えるため、純価値には含めていません。',
+    'net.how': 'ラストックの手数料を差し引いても売上の大半は店舗に残り、余剰の焼却処分費用もかからなくなります。14:00のボードと閉店カウントにかかる数分の作業は、現在の閉店前の値引き作業の一部を置き換えます。',
+    'net.donated': '{kg}は寄付に回りました。寄付も廃棄費用の削減になりますが、ピッチ資料では販売分のみを数えるため、店舗の収益には含めていません。',
     'net.back': 'マーケットに戻る',
 
     'map.label': '店舗マップ', 'map.show': '地図を表示', 'map.showList': 'リストを表示',

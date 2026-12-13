@@ -13,7 +13,7 @@ React + JavaScript + Tailwind (Vite)   web/          Alvin
         │  fetch, JSON over HTTP (/api/...)
 FastAPI                                src/lastock/api.py
         │
-Python: data, forecast, pricing, allocation, net value   src/lastock/   Ishaan
+Python: data, forecast, pricing, allocation, store gains   src/lastock/   Ishaan
         │
 CSV files in data/ (simulated)
 ```
@@ -60,7 +60,7 @@ All live in `src/lastock/config.py`. Never hard-code these numbers elsewhere.
 | extra | reserved beyond the guarantee; filled only if the count allows | bonus |
 | evening count | the store's actual count at closing | stocktake |
 | buyer | restaurant or processor | customer (customers are shoppers) |
-| net value | what the store gains: 85% of sales plus disposal avoided, minus staff time | profit |
+| store gains | headline metric: 85% of sales plus disposal avoided; staff time is not deducted (decided 13 Dec) | profit, net value |
 
 ## Phases
 - Phase 1 (core journey): sample data, API, all four screens working end to end in React (Streamlit as fallback).

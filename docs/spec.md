@@ -11,7 +11,7 @@ The sidebar has a role switch. Each role sees its own pages.
 | Store | Surplus board (14:00) | `pages/1_board.py` |
 | Buyer | Marketplace | `pages/2_marketplace.py` |
 | Store | Evening count | `pages/3_evening.py` |
-| Results | Net value | `pages/4_results.py` |
+| Results | Store gains | `pages/4_results.py` |
 
 ### 1.1 Surplus board (store, 14:00)
 - Store picker (5 stores). Shows the demo date and weather.
@@ -101,7 +101,8 @@ Example with a shortfall: actual 1.8 kg, same reservations. Order 1 gets 1.5 gua
 - store_revenue = buyer_spend × 0.85; commission = buyer_spend × 0.15
 - disposal_avoided = kg sold × ¥95
 - staff_cost = stores in the demo × 25 min × ¥1,400/h (≈ ¥583 per store)
-- net_value = store_revenue + disposal_avoided − staff_cost
+- store_gains = store_revenue + disposal_avoided. **This is the headline metric in the app.**
+- net_value = store_gains − staff_cost. Still returned by the API, but not shown: staff work during their shift anyway, and the few minutes for the board and count replace part of today's evening markdown work (decided 13 Dec).
 
 Example: 10 kg sold at ¥200/kg at one store. Spend ¥2,000, store keeps ¥1,700, commission ¥300, disposal avoided ¥950, staff ¥583, net ≈ ¥2,067.
 

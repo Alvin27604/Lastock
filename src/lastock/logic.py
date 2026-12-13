@@ -96,6 +96,7 @@ def day_net_value(allocation: pd.DataFrame, items: pd.DataFrame) -> dict:
         "store_revenue": store_revenue,
         "commission": buyer_spend * config.COMMISSION,
         "disposal_avoided": disposal_avoided,
+        "store_gains": store_revenue + disposal_avoided,  # before staff time
         "staff_cost": staff_cost,
         "net_value": store_revenue + disposal_avoided - staff_cost,
     }

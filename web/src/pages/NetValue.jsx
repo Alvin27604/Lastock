@@ -6,16 +6,16 @@ import { kg, pct, yen } from '../lib/format.js'
 import { usePrefs } from '../lib/prefs.jsx'
 
 // Pitch deck headline figures, shown next to the model for comparison.
-const DECK = { kg_sold: '≈ 2 t', net_value: { en: '≈ ¥0.3m', ja: '≈ 30万円' } }
+const DECK = { kg_sold: '≈ 2 t' }
 // Show a rate only when the API sends it.
 const rate = (label, value, fmt) => (value == null ? label : `${label}, ${fmt(value)}`)
 
-function Line({ label, value, strong, rule }) {
+function Line({ label, value, strong, bold, rule }) {
   return (
     <div className={`flex justify-between gap-4 py-1.5 ${rule === 'dashed' ? 'mt-1 border-t border-dashed border-rule pt-2.5' : ''}
       ${rule === 'total' ? 'mt-2 border-t-2 border-ink pt-3' : ''}`}>
-      <span className={strong ? 'text-lg font-semibold' : 'text-muted'}>{label}</span>
-      <span className={`num whitespace-nowrap ${strong ? 'text-xl font-semibold' : ''}`}>{value}</span>
+      <span className={strong ? 'text-lg font-semibold' : bold ? 'font-semibold' : 'text-muted'}>{label}</span>
+      <span className={`num whitespace-nowrap ${strong ? 'text-xl font-semibold' : bold ? 'font-semibold' : ''}`}>{value}</span>
     </div>
   )
 }
@@ -35,8 +35,7 @@ function Receipt({ t: today }) {
       <Line label={rate(t('net.commission'), d.commission_rate, pct)} value={yen(-d.commission)} />
       <Line label={t('net.keeps')} value={yen(d.store_revenue)} rule="dashed" />
       <Line label={rate(t('net.disposal'), d.disposal_cost_per_kg, (v) => `¥${v}/kg`)} value={yen(d.disposal_avoided)} />
-      <Line label={rate(t('net.staff'), d.staff_min_per_day, (v) => t('net.staffRate', { v }))} value={yen(-d.staff_cost)} />
-      <Line label={t('net.title')} value={yen(d.net_value)} strong rule="total" />
+      <Line label={t('net.title')} value={yen(d.store_gains)} strong rule="total" />
       <p className="mt-4 text-center text-[13px] text-muted">{t('net.free')}</p>
     </div>
   )
@@ -44,12 +43,11 @@ function Receipt({ t: today }) {
 
 function Pilot({ p }) {
   const { t, lang } = usePrefs()
-  const net = lang === 'ja' ? `${Math.round(p.net_value / 1e4).toLocaleString('en-US')}万円` : `¥${(p.net_value / 1e6).toFixed(2)}m`
+  const big = (v) => (lang === 'ja' ? `${Math.round(v / 1e4).toLocaleString('en-US')}万円` : `¥${(v / 1e6).toFixed(2)}m`)
   const rows = [
     [t('pilot.sold'), `${(p.kg_sold / 1000).toFixed(1)} t`, DECK.kg_sold],
     [t('pilot.perKg'), yen(p.store_value_per_kg), null],
-    [t('pilot.staff'), yen(-p.staff_cost), null],
-    [t('pilot.net'), net, DECK.net_value[lang]],
+    [t('pilot.gains'), big(p.store_value), null],
   ]
   return (
     <section className="mt-14">
