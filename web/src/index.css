@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Design tokens: deck colours plus the reference card greens */
 @theme {
   --color-forest: #13302A;
@@ -16,22 +18,57 @@
   --color-insight-ink: #2F6B4F;
   --color-donation: #D9B76A;
 
+  /* Surfaces and text that change with the theme */
+  --color-page: #F7F5EE;
+  --color-card: #FFFFFF;
+  --color-ink: #13302A;
+  --color-primary: #13302A;
+  --color-primary-hover: #1E4239;
+  --color-on-primary: #FFFFFF;
+  --color-rule: #CFCBBD;
+  --color-track: #EEECE3;
+  --color-track-2: #E2DFD2;
+
   --font-sans: "DM Sans", "Zen Kaku Gothic New", system-ui, sans-serif;
   --font-display: "Zen Kaku Gothic New", "DM Sans", sans-serif;
 }
 
+/* Dark theme: same names, darker surfaces, lighter text. Header and hero keep the brand forest. */
+.dark {
+  --color-page: #0E1A17;
+  --color-card: #15241F;
+  --color-ink: #E6EDE8;
+  --color-muted: #9AADA6;
+  --color-line: #263832;
+  --color-sand: #1F302A;
+  --color-insight: #1B2D27;
+  --color-insight-ink: #8BCDA8;
+  --color-guaranteed: #4DB07E;
+  --color-expected: #3E6550;
+  --color-donation: #C9A85C;
+  --color-primary: #DCE9E0;
+  --color-primary-hover: #C5DACC;
+  --color-on-primary: #0E1A17;
+  --color-rule: #3A4E47;
+  --color-track: #1F302A;
+  --color-track-2: #2C413A;
+  color-scheme: dark;
+}
+
 @layer base {
-  html { background: var(--color-cream); color: var(--color-forest); }
+  html { background: var(--color-page); color: var(--color-ink); }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   .num { font-variant-numeric: tabular-nums; }
-  :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 2px; }
+  /* Proportional kana spacing for Japanese text */
+  html:lang(ja) body { font-feature-settings: "palt"; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
   input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 }
 
 /* Image placeholder shimmer while photos load */
 @keyframes shimmer { from { background-position: -400px 0; } to { background-position: 400px 0; } }
 .shimmer {
-  background: linear-gradient(90deg, #EFEDE5 0%, #F7F5EE 50%, #EFEDE5 100%);
+  background: linear-gradient(90deg, var(--color-track) 0%, var(--color-page) 50%, var(--color-track) 100%);
   background-size: 800px 100%;
   animation: shimmer 1.4s linear infinite;
 }
