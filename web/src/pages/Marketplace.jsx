@@ -239,7 +239,7 @@ export default function Marketplace({ onNavigate, onChanged, toast }) {
   async function confirm(listing, g, e) {
     try {
       await api.reserve({ buyer, buyer_type: buyerType, store_id: listing.store_id, item_id: listing.item_id,
-        guaranteed_kg: g, extra_kg: e })
+        guaranteed_kg: g, extra_kg: e, after_1600: clock === '16:00' })
     } catch (err) {
       toast(t('toast.notReserved', { msg: err.message }), true)
       return
