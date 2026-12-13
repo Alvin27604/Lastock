@@ -1,11 +1,11 @@
-item_id,name,category,list_price_per_kg
-I01,Lettuce,produce,400
-I02,Tomatoes,produce,800
-I03,Spinach,produce,1000
-I04,Bananas,produce,300
-I05,Bread loaf,bakery,600
-I06,Croissants,bakery,1500
-I07,Chicken thigh,meat,1200
-I08,Pork mince,meat,1100
-I09,Salmon fillet,seafood,2500
-I10,Mackerel,seafood,1200
+item_id,name,category,list_price_per_kg,name_ja
+I01,Lettuce,produce,400,レタス
+I02,Tomatoes,produce,800,トマト
+I03,Spinach,produce,1000,ほうれん草
+I04,Bananas,produce,300,バナナ
+I05,Bread loaf,bakery,600,食パン
+I06,Croissants,bakery,1500,クロワッサン
+I07,Chicken thigh,meat,1200,鶏もも肉
+I08,Pork mince,meat,1100,豚ひき肉
+I09,Salmon fillet,seafood,2500,鮭の切り身
+I10,Mackerel,seafood,1200,さば

@@ -1,0 +1,59 @@
+[
+  {
+    "buyer": "Trattoria Kita",
+    "buyer_type": "restaurant",
+    "cuisine": "Italian trattoria, lunch and dinner, 40 seats",
+    "menu": [
+      "Insalata mista (mixed leaf salad)",
+      "Bruschetta al pomodoro",
+      "Minestrone",
+      "Spaghetti al pomodoro",
+      "Penne with spinach and ricotta",
+      "Pollo alla cacciatora (braised chicken thigh)",
+      "Baked salmon with lemon",
+      "Ragù alla bolognese",
+      "Focaccia and panini of the day",
+      "Banana and chocolate tart"
+    ]
+  },
+  {
+    "buyer": "Kitchen Hoshi",
+    "buyer_type": "restaurant",
+    "cuisine": "Japanese teishoku set-meal restaurant, lunch, 30 seats",
+    "menu": [
+      "Saba misoni teishoku (mackerel simmered in miso)",
+      "Sake shioyaki teishoku (salt-grilled salmon)",
+      "Karaage teishoku (fried chicken thigh)",
+      "Menchi katsu (minced pork cutlet)",
+      "Hōrensō no ohitashi (spinach side dish)",
+      "Tomato and shiso salad",
+      "Miso soup of the day",
+      "Katsu sando",
+      "Shredded lettuce side salad"
+    ]
+  },
+  {
+    "buyer": "Osaka Pickles Co.",
+    "buyer_type": "processor",
+    "cuisine": "Food processor making pickles, sauces and ready-to-use vegetable packs",
+    "menu": [
+      "Asazuke quick pickles",
+      "Tomato sauce base",
+      "Blanched spinach packs for restaurants",
+      "Banana jam",
+      "Vegetable broth"
+    ]
+  },
+  {
+    "buyer": "Naniwa Soup Works",
+    "buyer_type": "processor",
+    "cuisine": "Food processor making soups, stocks and croutons for caterers",
+    "menu": [
+      "Chicken stock",
+      "Pork and vegetable tonjiru soup",
+      "Fish stock (dashi) from fish trimmings",
+      "Minestrone soup for caterers",
+      "Croutons and breadcrumbs"
+    ]
+  }
+]

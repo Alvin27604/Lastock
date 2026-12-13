@@ -1,6 +1,6 @@
-store_id,name,area
-S1,Yamabuki Umeda,Osaka
-S2,Yamabuki Namba,Osaka
-S3,Yamabuki Tennoji,Osaka
-S4,Yamabuki Kyobashi,Osaka
-S5,Yamabuki Senri,Toyonaka
+store_id,name,area,name_ja,area_ja
+S1,Yamabuki Umeda,Osaka,ヤマブキ梅田店,大阪
+S2,Yamabuki Namba,Osaka,ヤマブキなんば店,大阪
+S3,Yamabuki Tennoji,Osaka,ヤマブキ天王寺店,大阪
+S4,Yamabuki Kyobashi,Osaka,ヤマブキ京橋店,大阪
+S5,Yamabuki Senri,Toyonaka,ヤマブキ千里店,豊中

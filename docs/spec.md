@@ -39,16 +39,20 @@ The sidebar has a role switch. Each role sees its own pages.
 
 All weights in kg, all prices in yen. Columns may be added; existing columns are never renamed or removed.
 
-**items.csv**: `item_id, name, category, list_price_per_kg`
+**items.csv**: `item_id, name, category, list_price_per_kg, name_ja`
 - category is one of `produce, bakery, meat, seafood`.
 
-**stores.csv**: `store_id, name, area`
+**stores.csv**: `store_id, name, area, name_ja, area_ja`
 
-**board.csv** (demo day, 14:00): `date, store_id, item_id, rain, temp_c, on_hand_kg, expected_surplus_kg, guaranteed_kg, reason, reason_ai`
+**board.csv** (demo day, 14:00): `date, store_id, item_id, rain, temp_c, on_hand_kg, expected_surplus_kg, guaranteed_kg, reason, reason_ai, reason_ja`
 - `rain` is True or False (forecast for the afternoon).
 - `reason_ai` may be empty; the page then shows `reason`.
 
 **evening.csv**: `date, store_id, item_id, actual_surplus_kg`
+
+**buyers.json**: demo buyers with `buyer, buyer_type, cuisine, menu` (list of dishes or products).
+
+**menu_fit.json**: ai& menu analysis per buyer, written by `scripts/menu_fit.py`. Missing until that script has run.
 
 ## 3. Functions the pages call (`src/lastock/`)
 
@@ -205,3 +209,74 @@ returns
 
 ### 6.6 Reset
 `POST /api/reset` clears published listings, reservations and allocations. Returns `{"ok": true}`.
+
+### 6.7 Japanese fields (language toggle)
+Additions only; every existing field stays as it is. The frontend shows the `_ja` field when Japanese is selected and falls back to the English field when a `_ja` field is empty.
+- `GET /api/stores`: each store adds `name_ja`, `area_ja`.
+- `GET /api/board`: `store` adds `name_ja`, `area_ja`; each row adds `name_ja`, `reason_ja`.
+- `GET /api/listings`: each row adds `name_ja`, `store_name_ja`, `reason_ja`.
+- `GET /api/evening`: each row adds `name_ja`.
+- `reason_ja` is written ahead of time by ai& (GLM). It may be empty until that script has run.
+
+### 6.8 Menu fit (AI recommendations for buyers)
+Each demo buyer has a profile with its menu (restaurants) or product lines (processors). ai& (GLM) reads the profile and says, per item, how well the item fits and which dishes or products it could go into. Results for the demo buyers are computed ahead of time; a live analysis is optional.
+
+`GET /api/buyers`
+```json
+[{"buyer": "Trattoria Kita", "buyer_type": "restaurant", "cuisine": "Italian trattoria",
+  "cuisine_ja": "イタリアン・トラットリア",
+  "menu": ["Insalata mista", "Minestrone", "Penne al pomodoro", "Panini"]}]
+```
+The demo buyers are the four in `web/src/api.js`: Trattoria Kita and Kitchen Hoshi (restaurants), Osaka Pickles Co. and Naniwa Soup Works (processors).
+
+`GET /api/listings?buyer_type=restaurant&after_1600=false&buyer=Trattoria%20Kita`
+When `buyer` is given and that buyer has a profile, each row adds `menu_fit`:
+```json
+"menu_fit": {"score": "high", "dishes": ["Insalata mista", "Panini"],
+             "note": "Fresh enough for your salads and panini; also good for staff meals.",
+             "note_ja": "サラダやパニーニにそのまま使えます。まかないにも。"}
+```
+- `score` is `high`, `medium` or `low`. `dishes` has 0 to 3 entries, all taken from the buyer's menu.
+- `menu_fit` is `null` when no `buyer` is given, the buyer has no profile, or the analysis has not run yet.
+- Suggested display: a "Fits your menu" badge for `high`, and an option to sort by fit (high, medium, low).
+
+`POST /api/menu-fit/analyse` (optional, live call to ai&) with
+```json
+{"buyer": "My Bistro", "buyer_type": "restaurant", "cuisine": "French bistro",
+ "menu": ["Salade niçoise", "Soupe à l'oignon", "Croque monsieur"]}
+```
+saves the profile for this demo session and returns `[{"item_id": "I01", "score": "high", "dishes": [...], "note": "...", "note_ja": "..."}]` for all 10 items. Afterwards `GET /api/listings?...&buyer=My%20Bistro` includes `menu_fit`. Returns 503 with a `detail` message if ai& is unavailable, so the frontend can show a friendly error. Takes a few seconds; show a loading state.
+
+### 6.7 Japanese text, buyers and menu fit (added)
+
+**Japanese fields** (for the language toggle). These are additions; every English field stays.
+- `/api/stores` and `store` in `/api/board`: `name_ja`, `area_ja`
+- `/api/board` rows: `name_ja`, `reason_ja`
+- `/api/listings` rows: `name_ja`, `store_name_ja`, `reason_ja`
+- `/api/evening` rows: `name_ja`
+- Allocation rows and reservations carry ids only; look names up from the board or listings.
+
+**Buyers**
+`GET /api/buyers`
+```json
+[{"buyer": "Trattoria Kita", "buyer_type": "restaurant",
+  "cuisine": "Italian trattoria, lunch and dinner, 40 seats",
+  "menu": ["Insalata mista (mixed leaf salad)", "Minestrone"],
+  "has_menu_fit": true}]
+```
+
+**Menu fit in listings**
+`GET /api/listings?buyer_type=restaurant&after_1600=false&buyer=Trattoria%20Kita`
+Each row gains `menu_fit`, or `null` when there is no analysis for that buyer or item:
+```json
+{"item_id": "I01", "fit": "high", "dishes": ["Insalata mista (mixed leaf salad)"],
+ "note": "Goes straight into your mixed salad.", "note_ja": "ミックスサラダにそのまま使えます。"}
+```
+`fit` is `high`, `medium` or `low`; `dishes` has at most 3 entries and is empty for `low`. Sort by fit on the frontend (high, medium, low, null).
+
+**Live analysis** (optional "Analyse my menu" button)
+`POST /api/menu-fit/analyse` with
+```json
+{"buyer": "Trattoria Kita", "buyer_type": "restaurant", "cuisine": "Italian trattoria", "menu": ["Insalata mista", "Minestrone"]}
+```
+returns `{"buyer", "generated_at", "model", "fits": [menu_fit objects with item_id]}`. It calls ai& live and takes several seconds; show a loading state. On failure it returns HTTP 503 with a `detail` message, and the precomputed fits stay in place. A live result replaces the precomputed one for that buyer until `POST /api/reset`.

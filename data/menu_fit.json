@@ -1,0 +1,378 @@
+{
+  "Trattoria Kita": {
+    "buyer": "Trattoria Kita",
+    "generated_at": "2026-12-13T06:05:48+00:00",
+    "model": "zai-org/glm-5.3-flash",
+    "fits": [
+      {
+        "item_id": "I01",
+        "fit": "high",
+        "dishes": [
+          "Insalata mista (mixed leaf salad)"
+        ],
+        "note": "Use directly in your mixed leaf salad tomorrow.",
+        "note_ja": "明日のミックスサラダにそのまま使えます。"
+      },
+      {
+        "item_id": "I02",
+        "fit": "high",
+        "dishes": [
+          "Bruschetta al pomodoro",
+          "Spaghetti al pomodoro",
+          "Insalata mista (mixed leaf salad)"
+        ],
+        "note": "Perfect for bruschetta, tomato sauce and salad garnish.",
+        "note_ja": "ブルスケッタ、トマトソース、サラダに最適です。"
+      },
+      {
+        "item_id": "I03",
+        "fit": "high",
+        "dishes": [
+          "Penne with spinach and ricotta"
+        ],
+        "note": "Goes straight into your spinach and ricotta penne.",
+        "note_ja": "ほうれん草とリコッタのペンネにそのまま使えます。"
+      },
+      {
+        "item_id": "I04",
+        "fit": "high",
+        "dishes": [
+          "Banana and chocolate tart"
+        ],
+        "note": "Ripe bananas are ideal for your chocolate tart filling.",
+        "note_ja": "完熟バナナはチョコレートタルトの具に最適です。"
+      },
+      {
+        "item_id": "I05",
+        "fit": "high",
+        "dishes": [
+          "Focaccia and panini of the day",
+          "Bruschetta al pomodoro"
+        ],
+        "note": "Slice for panini or toast for bruschetta.",
+        "note_ja": "パニーニ用にスライス、ブルスケッタ用にトーストして使えます。"
+      },
+      {
+        "item_id": "I06",
+        "fit": "medium",
+        "dishes": [],
+        "note": "Not on your menu; offer as staff meal or morning side.",
+        "note_ja": "メニューにはありませんが、まかないや朝の提供に使えます。"
+      },
+      {
+        "item_id": "I07",
+        "fit": "high",
+        "dishes": [
+          "Pollo alla cacciatora (braised chicken thigh)"
+        ],
+        "note": "Chicken thigh is exactly what your cacciatora needs.",
+        "note_ja": "鶏もも肉はカチャトーラにぴったりです。"
+      },
+      {
+        "item_id": "I08",
+        "fit": "high",
+        "dishes": [
+          "Ragù alla bolognese"
+        ],
+        "note": "Blend with beef for an authentic bolognese ragù.",
+        "note_ja": "牛肉と混ぜれば本格的なボロネーゼにできます。"
+      },
+      {
+        "item_id": "I09",
+        "fit": "high",
+        "dishes": [
+          "Baked salmon with lemon"
+        ],
+        "note": "Fillet straight onto tomorrow's baked salmon special.",
+        "note_ja": "明日のレモン焼きサーモンにそのまま使えます。"
+      },
+      {
+        "item_id": "I10",
+        "fit": "medium",
+        "dishes": [],
+        "note": "No mackerel dish listed; use for staff meal or a daily special.",
+        "note_ja": "サバのメニューはありませんが、まかないや日替わりに使えます。"
+      }
+    ]
+  },
+  "Kitchen Hoshi": {
+    "buyer": "Kitchen Hoshi",
+    "generated_at": "2026-12-13T06:05:55+00:00",
+    "model": "zai-org/glm-5.3-flash",
+    "fits": [
+      {
+        "item_id": "I01",
+        "fit": "high",
+        "dishes": [
+          "Shredded lettuce side salad",
+          "Katsu sando"
+        ],
+        "note": "Use for your shredded lettuce side salad and katsu sando.",
+        "note_ja": "千切りレタスのサラダやカツサンドにそのまま使えます。"
+      },
+      {
+        "item_id": "I02",
+        "fit": "high",
+        "dishes": [
+          "Tomato and shiso salad"
+        ],
+        "note": "Perfect for your tomato and shiso salad.",
+        "note_ja": "トマトと大葉のサラダにぴったりです。"
+      },
+      {
+        "item_id": "I03",
+        "fit": "high",
+        "dishes": [
+          "Hōrensō no ohitashi",
+          "Miso soup of the day"
+        ],
+        "note": "Ideal for ohitashi; extra leaves can go into miso soup.",
+        "note_ja": "おひたしに最適です。余れば味噌汁の具にも使えます。"
+      },
+      {
+        "item_id": "I04",
+        "fit": "medium",
+        "dishes": [],
+        "note": "No menu use, but good for staff meals.",
+        "note_ja": "メニューには使えませんが、まかないに向いています。"
+      },
+      {
+        "item_id": "I05",
+        "fit": "high",
+        "dishes": [
+          "Katsu sando"
+        ],
+        "note": "Great bread for your katsu sando.",
+        "note_ja": "カツサンドのパンとしてそのまま使えます。"
+      },
+      {
+        "item_id": "I06",
+        "fit": "medium",
+        "dishes": [
+          "Katsu sando"
+        ],
+        "note": "Not on the menu; try a limited katsu croissant or staff breakfast.",
+        "note_ja": "メニューにはありませんが、限定のカツクロワッサンやまかないに使えます。"
+      },
+      {
+        "item_id": "I07",
+        "fit": "high",
+        "dishes": [
+          "Karaage teishoku"
+        ],
+        "note": "Perfect for tomorrow's karaage teishoku.",
+        "note_ja": "明日の唐揚げ定食にぴったりです。"
+      },
+      {
+        "item_id": "I08",
+        "fit": "high",
+        "dishes": [
+          "Menchi katsu"
+        ],
+        "note": "Exactly what you need for menchi katsu.",
+        "note_ja": "メンチカツにそのまま使えます。"
+      },
+      {
+        "item_id": "I09",
+        "fit": "high",
+        "dishes": [
+          "Sake shioyaki teishoku"
+        ],
+        "note": "Great for your sake shioyaki teishoku.",
+        "note_ja": "鮭の塩焼き定食にそのまま使えます。"
+      },
+      {
+        "item_id": "I10",
+        "fit": "high",
+        "dishes": [
+          "Saba misoni teishoku"
+        ],
+        "note": "Perfect for your saba misoni teishoku.",
+        "note_ja": "サバの味噌煮定食にぴったりです。"
+      }
+    ]
+  },
+  "Osaka Pickles Co.": {
+    "buyer": "Osaka Pickles Co.",
+    "generated_at": "2026-12-13T06:06:06+00:00",
+    "model": "zai-org/glm-5.3-flash",
+    "fits": [
+      {
+        "item_id": "I01",
+        "fit": "high",
+        "dishes": [
+          "Asazuke quick pickles"
+        ],
+        "note": "Perfect for asazuke; use soon as lettuce wilts quickly.",
+        "note_ja": "浅漬けにそのまま使えます。傷みやすいので早めに加工してください。"
+      },
+      {
+        "item_id": "I02",
+        "fit": "high",
+        "dishes": [
+          "Tomato sauce base"
+        ],
+        "note": "Ideal for your tomato sauce base; check ripeness and process quickly.",
+        "note_ja": "トマトソースベースの原料に最適。熟度を確認して早めに加工してください。"
+      },
+      {
+        "item_id": "I03",
+        "fit": "high",
+        "dishes": [
+          "Blanched spinach packs for restaurants"
+        ],
+        "note": "Blanch and pack same day; exactly matches your spinach pack product.",
+        "note_ja": "当日に下茹でしてパック詰め可能。ほうれん草パックにそのまま使えます。"
+      },
+      {
+        "item_id": "I04",
+        "fit": "high",
+        "dishes": [
+          "Banana jam"
+        ],
+        "note": "Ripe bananas are perfect for jam; process immediately before overripening.",
+        "note_ja": "完熟バナナはジャムに最適。傷む前にすぐ加工してください。"
+      },
+      {
+        "item_id": "I05",
+        "fit": "medium",
+        "dishes": [],
+        "note": "Not used in your products; keep for staff meals.",
+        "note_ja": "製品には使えませんが、まかないに利用できます。"
+      },
+      {
+        "item_id": "I06",
+        "fit": "medium",
+        "dishes": [],
+        "note": "No product fit; staff meal, or sample pairing with banana jam.",
+        "note_ja": "製品には合いませんが、まかないやバナナジャムの試食ペアリングに使えます。"
+      },
+      {
+        "item_id": "I07",
+        "fit": "medium",
+        "dishes": [],
+        "note": "Not in your product line; usable only for staff meals.",
+        "note_ja": "製品ラインには不要ですが、まかないには使えます。"
+      },
+      {
+        "item_id": "I08",
+        "fit": "medium",
+        "dishes": [
+          "Tomato sauce base"
+        ],
+        "note": "Simmer with your tomato sauce base for staff-meal meat sauce.",
+        "note_ja": "トマトソースベースと煮込めば、まかない用ミートソースになります。"
+      },
+      {
+        "item_id": "I09",
+        "fit": "low",
+        "dishes": [],
+        "note": "No fit with your products; recommend skipping this item.",
+        "note_ja": "製品との相性がなく、見送りを推奨します。"
+      },
+      {
+        "item_id": "I10",
+        "fit": "low",
+        "dishes": [],
+        "note": "Strong smell and no product use; better to skip.",
+        "note_ja": "匂いが強く製品に使えないため、見送りが無難です。"
+      }
+    ]
+  },
+  "Naniwa Soup Works": {
+    "buyer": "Naniwa Soup Works",
+    "generated_at": "2026-12-13T06:06:15+00:00",
+    "model": "zai-org/glm-5.3-flash",
+    "fits": [
+      {
+        "item_id": "I01",
+        "fit": "medium",
+        "dishes": [
+          "Minestrone soup for caterers"
+        ],
+        "note": "Can be wilted into minestrone or used for staff salads.",
+        "note_ja": "ミネストローネに加えられるほか、まかないサラダにも使えます。"
+      },
+      {
+        "item_id": "I02",
+        "fit": "high",
+        "dishes": [
+          "Minestrone soup for caterers"
+        ],
+        "note": "Core ingredient for minestrone; buy with confidence.",
+        "note_ja": "ミネストローネの主役級の食材です。ぜひどうぞ。"
+      },
+      {
+        "item_id": "I03",
+        "fit": "high",
+        "dishes": [
+          "Minestrone soup for caterers",
+          "Pork and vegetable tonjiru soup"
+        ],
+        "note": "Adds greens to minestrone or tonjiru; use quickly, wilts fast.",
+        "note_ja": "ミネストローネや豚汁の青味に。傷みが早いのでお早めに。"
+      },
+      {
+        "item_id": "I04",
+        "fit": "low",
+        "dishes": [],
+        "note": "No natural use in soups, stocks or croutons.",
+        "note_ja": "スープ・ストック・クルトンには使い道がありません。"
+      },
+      {
+        "item_id": "I05",
+        "fit": "high",
+        "dishes": [
+          "Croutons and breadcrumbs"
+        ],
+        "note": "Perfect base for croutons and breadcrumbs.",
+        "note_ja": "クルトンとパン粉の材料に最適です。"
+      },
+      {
+        "item_id": "I06",
+        "fit": "medium",
+        "dishes": [
+          "Croutons and breadcrumbs"
+        ],
+        "note": "Buttery croissant croutons are rich; best mixed with standard bread.",
+        "note_ja": "バター風味のクルトンになります。普通のパンと混ぜるとよいでしょう。"
+      },
+      {
+        "item_id": "I07",
+        "fit": "high",
+        "dishes": [
+          "Chicken stock"
+        ],
+        "note": "Ideal for chicken stock; meat can flavor soups too.",
+        "note_ja": "チキンストックに最適。肉の旨味もスープに活かせます。"
+      },
+      {
+        "item_id": "I08",
+        "fit": "high",
+        "dishes": [
+          "Pork and vegetable tonjiru soup"
+        ],
+        "note": "Exactly what tonjiru needs.",
+        "note_ja": "豚汁にぴったりの食材です。"
+      },
+      {
+        "item_id": "I09",
+        "fit": "medium",
+        "dishes": [
+          "Fish stock (dashi) from fish trimmings"
+        ],
+        "note": "Not trimmings, but yields a rich stock; also good for staff meals.",
+        "note_ja": "あらではありませんが、濃厚なストックが取れます。まかないにも使えます。"
+      },
+      {
+        "item_id": "I10",
+        "fit": "high",
+        "dishes": [
+          "Fish stock (dashi) from fish trimmings"
+        ],
+        "note": "Makes excellent saba dashi; strong flavor is ideal for stock.",
+        "note_ja": "さばだしの材料に最適。濃厚な出汁が取れます。"
+      }
+    ]
+  }
+}

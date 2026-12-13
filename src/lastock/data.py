@@ -19,10 +19,10 @@ def load_board() -> pd.DataFrame:
     """Board rows for the demo day, joined with item and store details."""
     board = pd.read_csv(DATA_DIR / "board.csv", keep_default_na=False)
     items = load_items()
-    stores = load_stores().rename(columns={"name": "store_name"})
+    stores = load_stores().rename(columns={"name": "store_name", "name_ja": "store_name_ja"})
     return (
         board.merge(items, on="item_id", how="left")
-        .merge(stores[["store_id", "store_name"]], on="store_id", how="left")
+        .merge(stores[["store_id", "store_name", "store_name_ja"]], on="store_id", how="left")
     )
 
 

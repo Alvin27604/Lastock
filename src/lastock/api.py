@@ -13,7 +13,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from lastock import data, logic
+from lastock import data, logic, menu_fit
 
 app = FastAPI(title="Lastock API", version="0.1.0")
 
@@ -31,7 +31,8 @@ STORES = data.load_stores()
 EVENING = data.load_evening()
 
 RES_COLS = ["order", "buyer", "buyer_type", "store_id", "item_id", "guaranteed_kg", "extra_kg", "price_per_kg"]
-STATE: dict = {"published": [], "reservations": [], "allocations": {}}
+STATE: dict = {"published": [], "reservations": [], "allocations": {}, "menu_fit": {}}
+BUYERS = menu_fit.load_buyers()
 
 
 def _kg(x: float) -> float:
@@ -44,6 +45,15 @@ def _yen(x: float) -> int:
 
 def _reason(row) -> str:
     return row["reason_ai"] or row["reason"]
+
+
+def _fits_for(buyer: str | None) -> dict:
+    """{item_id: fit} for a buyer: a live analysis wins over the precomputed one."""
+    if not buyer:
+        return {}
+    # Read the file on each call so a new data/menu_fit.json works without a restart.
+    result = STATE["menu_fit"].get(buyer) or menu_fit.load_precomputed().get(buyer)
+    return {f["item_id"]: f for f in result["fits"]} if result else {}
 
 
 def _store(store_id: str) -> dict:
@@ -98,12 +108,14 @@ def get_board(store_id: str) -> dict:
         "published": store_id in STATE["published"],
         "rows": [
             {
-                "item_id": r["item_id"], "name": r["name"], "category": r["category"],
+                "item_id": r["item_id"], "name": r["name"], "name_ja": r["name_ja"],
+                "category": r["category"],
                 "list_price_per_kg": _yen(r["list_price_per_kg"]),
                 "on_hand_kg": _kg(r["on_hand_kg"]),
                 "expected_surplus_kg": _kg(r["expected_surplus_kg"]),
                 "guaranteed_kg": _kg(r["guaranteed_kg"]),
                 "reason": _reason(r),
+                "reason_ja": r["reason_ja"],
             }
             for _, r in rows.iterrows()
         ],
@@ -126,19 +138,25 @@ def publish(body: PublishIn) -> dict:
 # ---------- 6.3 Marketplace ----------
 
 @app.get("/api/listings")
-def get_listings(buyer_type: str = "restaurant", after_1600: bool = False) -> list[dict]:
+def get_listings(buyer_type: str = "restaurant", after_1600: bool = False,
+                 buyer: str | None = None) -> list[dict]:
     _check_buyer_type(buyer_type)
     rows = BOARD[BOARD.store_id.isin(STATE["published"])]
+    fits = _fits_for(buyer)
     return [
         {
             "store_id": r["store_id"], "store_name": r["store_name"],
-            "item_id": r["item_id"], "name": r["name"], "category": r["category"],
+            "store_name_ja": r["store_name_ja"],
+            "item_id": r["item_id"], "name": r["name"], "name_ja": r["name_ja"],
+            "category": r["category"],
             "list_price_per_kg": _yen(r["list_price_per_kg"]),
             "price_per_kg": _yen(logic.buyer_price_per_kg(
                 r["list_price_per_kg"], r["category"], buyer_type, after_1600)),
             "guaranteed_left_kg": _kg(_guaranteed_left(r)),
             "expected_surplus_kg": _kg(r["expected_surplus_kg"]),
             "reason": _reason(r),
+            "reason_ja": r["reason_ja"],
+            "menu_fit": fits.get(r["item_id"]),
         }
         for _, r in rows.iterrows()
     ]
@@ -189,10 +207,10 @@ def get_reservations(buyer: str | None = None) -> list[dict]:
 @app.get("/api/evening")
 def get_evening(store_id: str) -> list[dict]:
     _store(store_id)
-    rows = EVENING[EVENING.store_id == store_id].merge(ITEMS[["item_id", "name"]], on="item_id")
+    rows = EVENING[EVENING.store_id == store_id].merge(ITEMS[["item_id", "name", "name_ja"]], on="item_id")
     return [
         {
-            "item_id": r["item_id"], "name": r["name"],
+            "item_id": r["item_id"], "name": r["name"], "name_ja": r["name_ja"],
             "actual_surplus_kg": _kg(r["actual_surplus_kg"]),
             "reserved_guaranteed_kg": _kg(_reserved(store_id, r["item_id"], "guaranteed_kg")),
             "reserved_extra_kg": _kg(_reserved(store_id, r["item_id"], "extra_kg")),
@@ -262,6 +280,32 @@ def get_net_value() -> dict:
     return {"today": today, "pilot": pilot}
 
 
+# ---------- 6.7 Buyers and menu fit ----------
+
+@app.get("/api/buyers")
+def get_buyers() -> list[dict]:
+    return [dict(b, has_menu_fit=bool(_fits_for(b["buyer"]))) for b in BUYERS]
+
+
+class MenuIn(BaseModel):
+    buyer: str = Field(min_length=1)
+    buyer_type: str
+    cuisine: str = ""
+    menu: list[str] = Field(min_length=1)
+
+
+@app.post("/api/menu-fit/analyse")
+def analyse_menu(body: MenuIn) -> dict:
+    """Live ai& call: reads the menu and returns where each item fits."""
+    _check_buyer_type(body.buyer_type)
+    try:
+        result = menu_fit.analyse(body.buyer, body.buyer_type, body.cuisine, body.menu)
+    except Exception as e:
+        raise HTTPException(503, f"Menu analysis is unavailable right now ({type(e).__name__}).")
+    STATE["menu_fit"][body.buyer] = result
+    return result
+
+
 # ---------- 6.6 Reset ----------
 
 @app.post("/api/reset")
@@ -269,4 +313,5 @@ def reset() -> dict:
     STATE["published"].clear()
     STATE["reservations"].clear()
     STATE["allocations"].clear()
+    STATE["menu_fit"].clear()
     return {"ok": True}

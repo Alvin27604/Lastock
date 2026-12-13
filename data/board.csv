@@ -1,51 +1,51 @@
-date,store_id,item_id,rain,temp_c,on_hand_kg,expected_surplus_kg,guaranteed_kg,reason,reason_ai
-2026-12-11,S1,I01,True,9,4.4,1.2,0.8,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
-2026-12-11,S1,I02,True,9,2.6,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
-2026-12-11,S1,I03,True,9,3.5,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
-2026-12-11,S1,I04,True,9,4.5,0.9,0.5,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
-2026-12-11,S1,I05,True,9,2.6,0.7,0.4,Usual Friday pattern: about 0.7 kg of bread loaf left at closing.,
-2026-12-11,S1,I06,True,9,4.0,0.4,0.3,Usual Friday pattern: about 0.4 kg of croissants left at closing.,
-2026-12-11,S1,I07,True,9,2.8,0.7,0.5,Usual Friday pattern: about 0.7 kg of chicken thigh left at closing.,
-2026-12-11,S1,I08,True,9,3.4,0.5,0.3,Usual Friday pattern: about 0.5 kg of pork mince left at closing.,
-2026-12-11,S1,I09,True,9,2.8,0.5,0.3,Usual Friday pattern: about 0.5 kg of salmon fillet left at closing.,
-2026-12-11,S1,I10,True,9,4.5,0.5,0.3,Usual Friday pattern: about 0.5 kg of mackerel left at closing.,
-2026-12-11,S2,I01,True,9,3.0,1.2,0.8,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
-2026-12-11,S2,I02,True,9,2.7,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
-2026-12-11,S2,I03,True,9,3.5,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
-2026-12-11,S2,I04,True,9,2.9,0.8,0.5,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
-2026-12-11,S2,I05,True,9,2.4,0.7,0.4,Usual Friday pattern: about 0.7 kg of bread loaf left at closing.,
-2026-12-11,S2,I06,True,9,3.7,0.4,0.2,Usual Friday pattern: about 0.4 kg of croissants left at closing.,
-2026-12-11,S2,I07,True,9,4.0,0.5,0.3,Usual Friday pattern: about 0.5 kg of chicken thigh left at closing.,
-2026-12-11,S2,I08,True,9,3.0,0.5,0.3,Usual Friday pattern: about 0.5 kg of pork mince left at closing.,
-2026-12-11,S2,I09,True,9,2.5,0.5,0.3,Usual Friday pattern: about 0.5 kg of salmon fillet left at closing.,
-2026-12-11,S2,I10,True,9,2.2,0.4,0.3,Usual Friday pattern: about 0.4 kg of mackerel left at closing.,
-2026-12-11,S3,I01,True,9,3.1,1.1,0.7,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
-2026-12-11,S3,I02,True,9,3.1,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
-2026-12-11,S3,I03,True,9,2.4,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
-2026-12-11,S3,I04,True,9,2.4,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
-2026-12-11,S3,I05,True,9,2.3,0.7,0.4,Usual Friday pattern: about 0.7 kg of bread loaf left at closing.,
-2026-12-11,S3,I06,True,9,1.8,0.3,0.2,Usual Friday pattern: about 0.3 kg of croissants left at closing.,
-2026-12-11,S3,I07,True,9,2.6,0.4,0.2,Usual Friday pattern: about 0.4 kg of chicken thigh left at closing.,
-2026-12-11,S3,I08,True,9,2.7,0.3,0.2,Usual Friday pattern: about 0.3 kg of pork mince left at closing.,
-2026-12-11,S3,I09,True,9,3.0,0.3,0.2,Usual Friday pattern: about 0.3 kg of salmon fillet left at closing.,
-2026-12-11,S3,I10,True,9,3.6,0.4,0.2,Usual Friday pattern: about 0.4 kg of mackerel left at closing.,
-2026-12-11,S4,I01,True,9,4.6,0.8,0.5,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
-2026-12-11,S4,I02,True,9,4.1,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
-2026-12-11,S4,I03,True,9,2.6,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
-2026-12-11,S4,I04,True,9,2.2,0.6,0.3,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
-2026-12-11,S4,I05,True,9,3.6,0.6,0.4,Usual Friday pattern: about 0.6 kg of bread loaf left at closing.,
-2026-12-11,S4,I06,True,9,3.0,0.3,0.2,Usual Friday pattern: about 0.3 kg of croissants left at closing.,
-2026-12-11,S4,I07,True,9,3.0,0.4,0.2,Usual Friday pattern: about 0.4 kg of chicken thigh left at closing.,
-2026-12-11,S4,I08,True,9,4.0,0.4,0.2,Usual Friday pattern: about 0.4 kg of pork mince left at closing.,
-2026-12-11,S4,I09,True,9,1.9,0.3,0.2,Usual Friday pattern: about 0.3 kg of salmon fillet left at closing.,
-2026-12-11,S4,I10,True,9,4.0,0.3,0.2,Usual Friday pattern: about 0.3 kg of mackerel left at closing.,
-2026-12-11,S5,I01,True,9,2.5,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
-2026-12-11,S5,I02,True,9,3.4,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
-2026-12-11,S5,I03,True,9,4.1,0.4,0.2,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
-2026-12-11,S5,I04,True,9,3.0,0.6,0.3,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
-2026-12-11,S5,I05,True,9,3.7,0.5,0.3,Usual Friday pattern: about 0.5 kg of bread loaf left at closing.,
-2026-12-11,S5,I06,True,9,2.8,0.2,0.1,Usual Friday pattern: about 0.2 kg of croissants left at closing.,
-2026-12-11,S5,I07,True,9,4.1,0.4,0.3,Usual Friday pattern: about 0.4 kg of chicken thigh left at closing.,
-2026-12-11,S5,I08,True,9,3.8,0.3,0.2,Usual Friday pattern: about 0.3 kg of pork mince left at closing.,
-2026-12-11,S5,I09,True,9,2.5,0.3,0.2,Usual Friday pattern: about 0.3 kg of salmon fillet left at closing.,
-2026-12-11,S5,I10,True,9,3.6,0.3,0.2,Usual Friday pattern: about 0.3 kg of mackerel left at closing.,
+date,store_id,item_id,rain,temp_c,on_hand_kg,expected_surplus_kg,guaranteed_kg,reason,reason_ai,reason_ja
+2026-12-11,S1,I01,True,9,4.4,1.2,0.8,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",,午後は雨の予報で客足が減るため、レタスの余剰が見込まれます。
+2026-12-11,S1,I02,True,9,2.6,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",,午後は雨の予報で客足が減るため、トマトの余剰が見込まれます。
+2026-12-11,S1,I03,True,9,3.5,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",,午後は雨の予報で客足が減るため、ほうれん草の余剰が見込まれます。
+2026-12-11,S1,I04,True,9,4.5,0.9,0.5,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",,午後は雨の予報で客足が減るため、バナナの余剰が見込まれます。
+2026-12-11,S1,I05,True,9,2.6,0.7,0.4,Usual Friday pattern: about 0.7 kg of bread loaf left at closing.,,いつもの金曜日のパターンです。閉店時に食パンが約0.7kg残る見込みです。
+2026-12-11,S1,I06,True,9,4.0,0.4,0.3,Usual Friday pattern: about 0.4 kg of croissants left at closing.,,いつもの金曜日のパターンです。閉店時にクロワッサンが約0.4kg残る見込みです。
+2026-12-11,S1,I07,True,9,2.8,0.7,0.5,Usual Friday pattern: about 0.7 kg of chicken thigh left at closing.,,いつもの金曜日のパターンです。閉店時に鶏もも肉が約0.7kg残る見込みです。
+2026-12-11,S1,I08,True,9,3.4,0.5,0.3,Usual Friday pattern: about 0.5 kg of pork mince left at closing.,,いつもの金曜日のパターンです。閉店時に豚ひき肉が約0.5kg残る見込みです。
+2026-12-11,S1,I09,True,9,2.8,0.5,0.3,Usual Friday pattern: about 0.5 kg of salmon fillet left at closing.,,いつもの金曜日のパターンです。閉店時に鮭の切り身が約0.5kg残る見込みです。
+2026-12-11,S1,I10,True,9,4.5,0.5,0.3,Usual Friday pattern: about 0.5 kg of mackerel left at closing.,,いつもの金曜日のパターンです。閉店時にさばが約0.5kg残る見込みです。
+2026-12-11,S2,I01,True,9,3.0,1.2,0.8,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",,午後は雨の予報で客足が減るため、レタスの余剰が見込まれます。
+2026-12-11,S2,I02,True,9,2.7,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",,午後は雨の予報で客足が減るため、トマトの余剰が見込まれます。
+2026-12-11,S2,I03,True,9,3.5,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",,午後は雨の予報で客足が減るため、ほうれん草の余剰が見込まれます。
+2026-12-11,S2,I04,True,9,2.9,0.8,0.5,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",,午後は雨の予報で客足が減るため、バナナの余剰が見込まれます。
+2026-12-11,S2,I05,True,9,2.4,0.7,0.4,Usual Friday pattern: about 0.7 kg of bread loaf left at closing.,,いつもの金曜日のパターンです。閉店時に食パンが約0.7kg残る見込みです。
+2026-12-11,S2,I06,True,9,3.7,0.4,0.2,Usual Friday pattern: about 0.4 kg of croissants left at closing.,,いつもの金曜日のパターンです。閉店時にクロワッサンが約0.4kg残る見込みです。
+2026-12-11,S2,I07,True,9,4.0,0.5,0.3,Usual Friday pattern: about 0.5 kg of chicken thigh left at closing.,,いつもの金曜日のパターンです。閉店時に鶏もも肉が約0.5kg残る見込みです。
+2026-12-11,S2,I08,True,9,3.0,0.5,0.3,Usual Friday pattern: about 0.5 kg of pork mince left at closing.,,いつもの金曜日のパターンです。閉店時に豚ひき肉が約0.5kg残る見込みです。
+2026-12-11,S2,I09,True,9,2.5,0.5,0.3,Usual Friday pattern: about 0.5 kg of salmon fillet left at closing.,,いつもの金曜日のパターンです。閉店時に鮭の切り身が約0.5kg残る見込みです。
+2026-12-11,S2,I10,True,9,2.2,0.4,0.3,Usual Friday pattern: about 0.4 kg of mackerel left at closing.,,いつもの金曜日のパターンです。閉店時にさばが約0.4kg残る見込みです。
+2026-12-11,S3,I01,True,9,3.1,1.1,0.7,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",,午後は雨の予報で客足が減るため、レタスの余剰が見込まれます。
+2026-12-11,S3,I02,True,9,3.1,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",,午後は雨の予報で客足が減るため、トマトの余剰が見込まれます。
+2026-12-11,S3,I03,True,9,2.4,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",,午後は雨の予報で客足が減るため、ほうれん草の余剰が見込まれます。
+2026-12-11,S3,I04,True,9,2.4,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",,午後は雨の予報で客足が減るため、バナナの余剰が見込まれます。
+2026-12-11,S3,I05,True,9,2.3,0.7,0.4,Usual Friday pattern: about 0.7 kg of bread loaf left at closing.,,いつもの金曜日のパターンです。閉店時に食パンが約0.7kg残る見込みです。
+2026-12-11,S3,I06,True,9,1.8,0.3,0.2,Usual Friday pattern: about 0.3 kg of croissants left at closing.,,いつもの金曜日のパターンです。閉店時にクロワッサンが約0.3kg残る見込みです。
+2026-12-11,S3,I07,True,9,2.6,0.4,0.2,Usual Friday pattern: about 0.4 kg of chicken thigh left at closing.,,いつもの金曜日のパターンです。閉店時に鶏もも肉が約0.4kg残る見込みです。
+2026-12-11,S3,I08,True,9,2.7,0.3,0.2,Usual Friday pattern: about 0.3 kg of pork mince left at closing.,,いつもの金曜日のパターンです。閉店時に豚ひき肉が約0.3kg残る見込みです。
+2026-12-11,S3,I09,True,9,3.0,0.3,0.2,Usual Friday pattern: about 0.3 kg of salmon fillet left at closing.,,いつもの金曜日のパターンです。閉店時に鮭の切り身が約0.3kg残る見込みです。
+2026-12-11,S3,I10,True,9,3.6,0.4,0.2,Usual Friday pattern: about 0.4 kg of mackerel left at closing.,,いつもの金曜日のパターンです。閉店時にさばが約0.4kg残る見込みです。
+2026-12-11,S4,I01,True,9,4.6,0.8,0.5,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",,午後は雨の予報で客足が減るため、レタスの余剰が見込まれます。
+2026-12-11,S4,I02,True,9,4.1,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",,午後は雨の予報で客足が減るため、トマトの余剰が見込まれます。
+2026-12-11,S4,I03,True,9,2.6,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",,午後は雨の予報で客足が減るため、ほうれん草の余剰が見込まれます。
+2026-12-11,S4,I04,True,9,2.2,0.6,0.3,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",,午後は雨の予報で客足が減るため、バナナの余剰が見込まれます。
+2026-12-11,S4,I05,True,9,3.6,0.6,0.4,Usual Friday pattern: about 0.6 kg of bread loaf left at closing.,,いつもの金曜日のパターンです。閉店時に食パンが約0.6kg残る見込みです。
+2026-12-11,S4,I06,True,9,3.0,0.3,0.2,Usual Friday pattern: about 0.3 kg of croissants left at closing.,,いつもの金曜日のパターンです。閉店時にクロワッサンが約0.3kg残る見込みです。
+2026-12-11,S4,I07,True,9,3.0,0.4,0.2,Usual Friday pattern: about 0.4 kg of chicken thigh left at closing.,,いつもの金曜日のパターンです。閉店時に鶏もも肉が約0.4kg残る見込みです。
+2026-12-11,S4,I08,True,9,4.0,0.4,0.2,Usual Friday pattern: about 0.4 kg of pork mince left at closing.,,いつもの金曜日のパターンです。閉店時に豚ひき肉が約0.4kg残る見込みです。
+2026-12-11,S4,I09,True,9,1.9,0.3,0.2,Usual Friday pattern: about 0.3 kg of salmon fillet left at closing.,,いつもの金曜日のパターンです。閉店時に鮭の切り身が約0.3kg残る見込みです。
+2026-12-11,S4,I10,True,9,4.0,0.3,0.2,Usual Friday pattern: about 0.3 kg of mackerel left at closing.,,いつもの金曜日のパターンです。閉店時にさばが約0.3kg残る見込みです。
+2026-12-11,S5,I01,True,9,2.5,0.7,0.4,"Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",,午後は雨の予報で客足が減るため、レタスの余剰が見込まれます。
+2026-12-11,S5,I02,True,9,3.4,0.5,0.3,"Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",,午後は雨の予報で客足が減るため、トマトの余剰が見込まれます。
+2026-12-11,S5,I03,True,9,4.1,0.4,0.2,"Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",,午後は雨の予報で客足が減るため、ほうれん草の余剰が見込まれます。
+2026-12-11,S5,I04,True,9,3.0,0.6,0.3,"Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",,午後は雨の予報で客足が減るため、バナナの余剰が見込まれます。
+2026-12-11,S5,I05,True,9,3.7,0.5,0.3,Usual Friday pattern: about 0.5 kg of bread loaf left at closing.,,いつもの金曜日のパターンです。閉店時に食パンが約0.5kg残る見込みです。
+2026-12-11,S5,I06,True,9,2.8,0.2,0.1,Usual Friday pattern: about 0.2 kg of croissants left at closing.,,いつもの金曜日のパターンです。閉店時にクロワッサンが約0.2kg残る見込みです。
+2026-12-11,S5,I07,True,9,4.1,0.4,0.3,Usual Friday pattern: about 0.4 kg of chicken thigh left at closing.,,いつもの金曜日のパターンです。閉店時に鶏もも肉が約0.4kg残る見込みです。
+2026-12-11,S5,I08,True,9,3.8,0.3,0.2,Usual Friday pattern: about 0.3 kg of pork mince left at closing.,,いつもの金曜日のパターンです。閉店時に豚ひき肉が約0.3kg残る見込みです。
+2026-12-11,S5,I09,True,9,2.5,0.3,0.2,Usual Friday pattern: about 0.3 kg of salmon fillet left at closing.,,いつもの金曜日のパターンです。閉店時に鮭の切り身が約0.3kg残る見込みです。
+2026-12-11,S5,I10,True,9,3.6,0.3,0.2,Usual Friday pattern: about 0.3 kg of mackerel left at closing.,,いつもの金曜日のパターンです。閉店時にさばが約0.3kg残る見込みです。
