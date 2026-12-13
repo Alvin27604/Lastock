@@ -9,6 +9,7 @@ import { distanceKm, inBounds } from '../lib/geo.js'
 import { storeLocation } from '../demo/storeLocations.js'
 import MarketMap from '../components/map/MarketMap.jsx'
 import LocationToolbar from '../components/map/LocationToolbar.jsx'
+import MarketTabs from '../components/MarketTabs.jsx'
 
 const CATEGORIES = ['all', 'produce', 'bakery', 'meat', 'seafood']
 const SORTS = {
@@ -272,6 +273,7 @@ export default function Marketplace({ onNavigate, onChanged, toast }) {
 
   return (
     <>
+      <MarketTabs current="marketplace" onNavigate={onNavigate} />
       {data ? <Hero data={data} /> : <div className="shimmer mb-8 h-40 rounded-2xl" />}
 
       <LocationToolbar places={places} origin={origin} onOrigin={changeOrigin} radius={radius} onRadius={setRadius}

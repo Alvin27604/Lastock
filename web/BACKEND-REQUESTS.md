@@ -28,7 +28,24 @@ The same fields could also be added to `data/stores.csv` as new columns (existin
 Not needed for 5 stores: the frontend computes straight-line distance in the browser. With many
 stores, `GET /api/listings?near=lat,lng&radius_km=3` would keep responses small.
 
-## 3. Still open from earlier
+## 3. Menu ideas: recipes and cost totals
+
+**Why:** the "Menu ideas" view (`#menu`) suggests Japanese dishes from tomorrow's surplus at one store.
+The recipes are a hand-written demo list in `web/src/demo/recipes.js` (not AI, not from the API), and
+the browser only works out servings from kilograms. It does not add up money, so the dish dialog shows
+each ingredient's `price_per_kg` and points to "Your reservations" for the estimated cost.
+
+**Requests (all optional, additive):**
+- `GET /api/recipes`: the recipe list in the same shape as `web/src/demo/recipes.js`
+  (`id, minutes, name{en,ja}, style{en,ja}, uses[{item_id, kg}], extras{en,ja}`), so recipes can be edited
+  without a frontend release.
+- `POST /api/menu-plan/quote` with `{store_id, buyer_type, after_1600, lines: [{item_id, guaranteed_kg, extra_kg}]}`
+  returning `{estimated_cost, list_value, savings}` so a dish card can show its ingredient cost and the
+  saving against list price, computed in Python.
+- `POST /api/reservations/batch` to reserve all of a dish's ingredients in one call (all or nothing).
+  Today the frontend calls `POST /api/reservations` once per ingredient and reports a partial result if one fails.
+
+## 4. Still open from earlier
 
 - `GET /api/net-value` `today`: `commission_rate`, `disposal_cost_per_kg`, `staff_min_per_day`, `date`
   (the receipt shows these rates when present).

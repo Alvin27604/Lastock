@@ -38,10 +38,14 @@ const r1 = (x) => Math.round(x * 10) / 10
 const sumKg = (rows, key) => r1(rows.reduce((a, r) => a + (Number(r[key]) || 0), 0))
 
 let storesCache = null
+let buyersCache = null
 const lastCount = {} // evening result per store, so it is still shown after leaving the page
 
 export const api = {
   stores: () => (storesCache ??= call('GET', '/stores')),
+
+  // Buyer profiles with their menus (spec 6.7). Older backends without this route give [].
+  buyers: () => (buyersCache ??= call('GET', '/buyers').catch(() => [])),
 
   async board(storeId) {
     const b = await call('GET', `/board?${qs({ store_id: storeId })}`)

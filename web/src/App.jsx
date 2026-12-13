@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
 import { CheckCircle2, CircleAlert } from 'lucide-react'
 import { api } from './api.js'
-import Header, { STEPS } from './components/Header.jsx'
+import Header from './components/Header.jsx'
 import Board from './pages/Board.jsx'
 import Marketplace from './pages/Marketplace.jsx'
 import Evening from './pages/Evening.jsx'
 import NetValue from './pages/NetValue.jsx'
+import MenuIdeas from './pages/MenuIdeas.jsx'
 import { usePrefs } from './lib/prefs.jsx'
 
-const PAGES = { board: Board, marketplace: Marketplace, evening: Evening, results: NetValue }
+const PAGES = { board: Board, marketplace: Marketplace, menu: MenuIdeas, evening: Evening, results: NetValue }
 const fromHash = () => {
   const h = window.location.hash.slice(1)
-  return STEPS.some((s) => s.id === h) ? h : 'board'
+  return h in PAGES ? h : 'board'
 }
 
 export default function App() {
@@ -51,7 +52,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <Header page={page} onNavigate={navigate} done={done} onReset={reset} />
+      <Header page={page === 'menu' ? 'marketplace' : page} onNavigate={navigate} done={done} onReset={reset} />
       <main className="mx-auto max-w-[1240px] px-4 pb-24 pt-8 sm:px-6">
         <Page key={`${page}-${version}`} onNavigate={navigate} onChanged={refresh} toast={toast}
           storeId={storeId} setStoreId={setStoreId} />

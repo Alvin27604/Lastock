@@ -130,7 +130,7 @@ export function Segmented({ value, onChange, options, label }) {
   )
 }
 
-export function Dialog({ open, onClose, title, children }) {
+export function Dialog({ open, onClose, title, children, wide = false }) {
   const { t } = usePrefs()
   useEffect(() => {
     if (!open) return
@@ -142,7 +142,7 @@ export function Dialog({ open, onClose, title, children }) {
   return (
     <div className="fade-in fixed inset-0 z-50 grid place-items-center bg-forest/40 p-4 dark:bg-black/60" onMouseDown={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onMouseDown={(e) => e.stopPropagation()}
-        className="dialog-in relative w-full max-w-md overflow-hidden rounded-2xl bg-card shadow-[0_20px_60px_-20px_rgba(19,48,42,.45)]">
+        className={`dialog-in relative max-h-[calc(100vh-2rem)] w-full ${wide ? 'max-w-2xl' : 'max-w-md'} overflow-y-auto rounded-2xl bg-card shadow-[0_20px_60px_-20px_rgba(19,48,42,.45)]`}>
         <button onClick={onClose} aria-label={t('close')}
           className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-card/90 text-ink hover:bg-card">
           <X size={18} />
