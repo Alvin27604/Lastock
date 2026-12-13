@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Design tokens: deck colours plus the reference card greens */
+@theme {
+  --color-forest: #13302A;
+  --color-forest-2: #1E4239;
+  --color-cream: #F7F5EE;
+  --color-sand: #EAE6DA;
+  --color-line: #E4E2D8;
+  --color-muted: #5A6D66;
+  --color-vermilion: #C2412D;
+  --color-salmon: #F2A08F;
+  --color-guaranteed: #3A9A6A;
+  --color-expected: #BCD8B6;
+  --color-insight: #F0F3EB;
+  --color-insight-ink: #2F6B4F;
+  --color-donation: #D9B76A;
+
+  --font-sans: "DM Sans", "Zen Kaku Gothic New", system-ui, sans-serif;
+  --font-display: "Zen Kaku Gothic New", "DM Sans", sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-cream); color: var(--color-forest); }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  .num { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 2px; }
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+}
+
+/* Image placeholder shimmer while photos load */
+@keyframes shimmer { from { background-position: -400px 0; } to { background-position: 400px 0; } }
+.shimmer {
+  background: linear-gradient(90deg, #EFEDE5 0%, #F7F5EE 50%, #EFEDE5 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.dialog-in { animation: dialog-in .18s ease-out; }
+.fade-in { animation: fade-in .18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

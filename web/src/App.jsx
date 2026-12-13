@@ -1,0 +1,64 @@
+import { useCallback, useEffect, useState } from 'react'
+import { CheckCircle2 } from 'lucide-react'
+import { api } from './api.js'
+import Header, { STEPS } from './components/Header.jsx'
+import Board from './pages/Board.jsx'
+import Marketplace from './pages/Marketplace.jsx'
+import Evening from './pages/Evening.jsx'
+import NetValue from './pages/NetValue.jsx'
+
+const PAGES = { board: Board, marketplace: Marketplace, evening: Evening, results: NetValue }
+const fromHash = () => {
+  const h = window.location.hash.slice(1)
+  return STEPS.some((s) => s.id === h) ? h : 'board'
+}
+
+export default function App() {
+  const [page, setPage] = useState(fromHash)
+  const [status, setStatus] = useState(null)
+  const [storeId, setStoreId] = useState('S1')
+  const [message, setMessage] = useState(null)
+  const [version, setVersion] = useState(0) // bump to remount the page after Reset demo
+
+  const refresh = useCallback(() => api.state().then(setStatus), [])
+  useEffect(() => { refresh() }, [refresh])
+  useEffect(() => {
+    const onHash = () => setPage(fromHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  useEffect(() => {
+    if (!message) return
+    const t = setTimeout(() => setMessage(null), 3200)
+    return () => clearTimeout(t)
+  }, [message])
+
+  const navigate = (id) => { window.location.hash = id; window.scrollTo({ top: 0 }) }
+  const reset = async () => {
+    await api.reset(); await refresh(); setVersion((v) => v + 1)
+    setMessage('Demo reset. Start again from the surplus board.'); navigate('board')
+  }
+  const done = {
+    board: !!status?.published_store_ids.length,
+    marketplace: !!status?.reservation_count,
+    evening: !!status?.counted_store_ids.length,
+    results: false,
+  }
+  const Page = PAGES[page]
+
+  return (
+    <div className="min-h-screen">
+      <Header page={page} onNavigate={navigate} done={done} onReset={reset} />
+      <main className="mx-auto max-w-[1240px] px-4 pb-24 pt-8 sm:px-6">
+        <Page key={`${page}-${version}`} onNavigate={navigate} onChanged={refresh} toast={setMessage}
+          storeId={storeId} setStoreId={setStoreId} />
+      </main>
+      {message && (
+        <div role="status" className="fade-in fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2
+          rounded-full bg-forest px-5 py-3 text-[15px] text-white shadow-lg">
+          <CheckCircle2 size={17} className="text-expected" /> {message}
+        </div>
+      )}
+    </div>
+  )
+}
