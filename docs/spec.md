@@ -62,9 +62,9 @@ Import with `from lastock import data, logic, config`.
 `logic.buyer_price_per_kg(list_price_per_kg, category, buyer_type, after_1600=False) -> float`
 
 `logic.allocate(reservations, actual) -> DataFrame`
-- `reservations` columns: `order, buyer, buyer_type, store_id, item_id, guaranteed_kg, extra_kg`
+- `reservations` columns: `order, buyer, buyer_type, store_id, item_id, guaranteed_kg, extra_kg`, optional `price_per_kg` (the price the buyer agreed)
 - `actual` columns: `store_id, item_id, actual_surplus_kg`
-- returns columns: `store_id, item_id, buyer, buyer_type, kind, kg` with kind in `guaranteed, extra, donation` (buyer is `"donation"` for donation rows)
+- returns columns: `store_id, item_id, buyer, buyer_type, kind, kg, price_per_kg` with kind in `guaranteed, extra, donation` (buyer is `"donation"` for donation rows; `price_per_kg` is empty for donations and when the reservation had no price)
 
 `logic.day_net_value(allocation, items) -> dict` with keys `kg_sold, kg_donated, buyer_spend, store_revenue, commission, disposal_avoided, staff_cost, net_value`
 
@@ -93,7 +93,7 @@ Example: lettuce at one store, actual 3.0 kg. Order 1 (restaurant) reserved 1.5 
 Example with a shortfall: actual 1.8 kg, same reservations. Order 1 gets 1.5 guaranteed, order 2 gets 0.3 of its 0.5 guaranteed, no extras, no donation. A missed guarantee counts against the pilot KPI (≥ 80% of reservations filled).
 
 ### 4.3 Net value
-- buyer_spend = sum of kg × buyer price
+- buyer_spend = sum of kg × the price each buyer agreed when reserving (if missing: `buyer_price_per_kg` without the 16:00 drop)
 - store_revenue = buyer_spend × 0.85; commission = buyer_spend × 0.15
 - disposal_avoided = kg sold × ¥95
 - staff_cost = stores in the demo × 25 min × ¥1,400/h (≈ ¥583 per store)
@@ -108,10 +108,11 @@ Example: 10 kg sold at ¥200/kg at one store. Spend ¥2,000, store keeps ¥1,700
 - staff cost = 5 × 84 × ¥583.33 = ¥245,000
 - net value ≈ ¥311,500 (deck: ≈ ¥0.3m)
 
-## 5. Open questions
-- Extras and shortfalls are filled in reservation order. Pro rata is the alternative.
-- Donated kg also avoid disposal (¥95/kg). The deck counts only sold kg, so `net_value` excludes donations for now.
-- Today's prices use item list prices and buyer rules, so the average ¥/kg will differ from the deck's ¥200 blend. The pilot projection uses ¥200 so it matches the deck.
+## 5. Decisions and notes
+- Decided: extras and shortfalls are filled in reservation order (first come, first served). Pro rata was the alternative.
+- Decided: donated kg carry no value in `net_value`, matching the deck, which counts only sold kg. Donations also avoid the ¥95/kg disposal cost, so including them would be defensible.
+- Today's prices use item list prices and buyer rules, so the average ¥/kg differs from the deck's ¥200 blend. The pilot projection uses ¥200 so it matches the deck.
+- Demo sizing: one store's staff time is ¥583 a day. With the sample data, a restaurant reserving every guaranteed kg at S1 (4.2 kg) gives a net value of about ¥1,480; a processor doing the same gives about −¥5.
 
 ## 6. API for the React frontend (FastAPI)
 

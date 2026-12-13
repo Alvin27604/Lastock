@@ -30,7 +30,7 @@ ITEMS = data.load_items()
 STORES = data.load_stores()
 EVENING = data.load_evening()
 
-RES_COLS = ["order", "buyer", "buyer_type", "store_id", "item_id", "guaranteed_kg", "extra_kg"]
+RES_COLS = ["order", "buyer", "buyer_type", "store_id", "item_id", "guaranteed_kg", "extra_kg", "price_per_kg"]
 STATE: dict = {"published": [], "reservations": [], "allocations": {}}
 
 
