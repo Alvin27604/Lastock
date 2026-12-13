@@ -1,0 +1,995 @@
+{
+ "items": [
+  {
+   "item_id": "I01",
+   "name": "Lettuce",
+   "category": "produce",
+   "list_price_per_kg": 400
+  },
+  {
+   "item_id": "I02",
+   "name": "Tomatoes",
+   "category": "produce",
+   "list_price_per_kg": 800
+  },
+  {
+   "item_id": "I03",
+   "name": "Spinach",
+   "category": "produce",
+   "list_price_per_kg": 1000
+  },
+  {
+   "item_id": "I04",
+   "name": "Bananas",
+   "category": "produce",
+   "list_price_per_kg": 300
+  },
+  {
+   "item_id": "I05",
+   "name": "Bread loaf",
+   "category": "bakery",
+   "list_price_per_kg": 600
+  },
+  {
+   "item_id": "I06",
+   "name": "Croissants",
+   "category": "bakery",
+   "list_price_per_kg": 1500
+  },
+  {
+   "item_id": "I07",
+   "name": "Chicken thigh",
+   "category": "meat",
+   "list_price_per_kg": 1200
+  },
+  {
+   "item_id": "I08",
+   "name": "Pork mince",
+   "category": "meat",
+   "list_price_per_kg": 1100
+  },
+  {
+   "item_id": "I09",
+   "name": "Salmon fillet",
+   "category": "seafood",
+   "list_price_per_kg": 2500
+  },
+  {
+   "item_id": "I10",
+   "name": "Mackerel",
+   "category": "seafood",
+   "list_price_per_kg": 1200
+  }
+ ],
+ "stores": [
+  {
+   "store_id": "S1",
+   "name": "Yamabuki Umeda",
+   "area": "Osaka"
+  },
+  {
+   "store_id": "S2",
+   "name": "Yamabuki Namba",
+   "area": "Osaka"
+  },
+  {
+   "store_id": "S3",
+   "name": "Yamabuki Tennoji",
+   "area": "Osaka"
+  },
+  {
+   "store_id": "S4",
+   "name": "Yamabuki Kyobashi",
+   "area": "Osaka"
+  },
+  {
+   "store_id": "S5",
+   "name": "Yamabuki Senri",
+   "area": "Toyonaka"
+  }
+ ],
+ "board": [
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I01",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.4,
+   "expected_surplus_kg": 1.2,
+   "guaranteed_kg": 0.8,
+   "reason": "Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I02",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.6,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.4,
+   "reason": "Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I03",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.5,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.4,
+   "reason": "Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I04",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.5,
+   "expected_surplus_kg": 0.9,
+   "guaranteed_kg": 0.5,
+   "reason": "Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I05",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.6,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.4,
+   "reason": "Usual Friday pattern: about 0.7 kg of bread loaf left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I06",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.0,
+   "expected_surplus_kg": 0.4,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.4 kg of croissants left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I07",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.8,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.5,
+   "reason": "Usual Friday pattern: about 0.7 kg of chicken thigh left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I08",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.4,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.5 kg of pork mince left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I09",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.8,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.5 kg of salmon fillet left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I10",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.5,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.5 kg of mackerel left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I01",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.0,
+   "expected_surplus_kg": 1.2,
+   "guaranteed_kg": 0.8,
+   "reason": "Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I02",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.7,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.4,
+   "reason": "Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I03",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.5,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I04",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.9,
+   "expected_surplus_kg": 0.8,
+   "guaranteed_kg": 0.5,
+   "reason": "Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I05",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.4,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.4,
+   "reason": "Usual Friday pattern: about 0.7 kg of bread loaf left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I06",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.7,
+   "expected_surplus_kg": 0.4,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.4 kg of croissants left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I07",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.0,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.5 kg of chicken thigh left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I08",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.0,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.5 kg of pork mince left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I09",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.5,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.5 kg of salmon fillet left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I10",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.2,
+   "expected_surplus_kg": 0.4,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.4 kg of mackerel left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I01",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.1,
+   "expected_surplus_kg": 1.1,
+   "guaranteed_kg": 0.7,
+   "reason": "Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I02",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.1,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.4,
+   "reason": "Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I03",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.4,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I04",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.4,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.4,
+   "reason": "Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I05",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.3,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.4,
+   "reason": "Usual Friday pattern: about 0.7 kg of bread loaf left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I06",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 1.8,
+   "expected_surplus_kg": 0.3,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.3 kg of croissants left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I07",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.6,
+   "expected_surplus_kg": 0.4,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.4 kg of chicken thigh left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I08",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.7,
+   "expected_surplus_kg": 0.3,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.3 kg of pork mince left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I09",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.0,
+   "expected_surplus_kg": 0.3,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.3 kg of salmon fillet left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I10",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.6,
+   "expected_surplus_kg": 0.4,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.4 kg of mackerel left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I01",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.6,
+   "expected_surplus_kg": 0.8,
+   "guaranteed_kg": 0.5,
+   "reason": "Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I02",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.1,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I03",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.6,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I04",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.2,
+   "expected_surplus_kg": 0.6,
+   "guaranteed_kg": 0.3,
+   "reason": "Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I05",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.6,
+   "expected_surplus_kg": 0.6,
+   "guaranteed_kg": 0.4,
+   "reason": "Usual Friday pattern: about 0.6 kg of bread loaf left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I06",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.0,
+   "expected_surplus_kg": 0.3,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.3 kg of croissants left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I07",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.0,
+   "expected_surplus_kg": 0.4,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.4 kg of chicken thigh left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I08",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.0,
+   "expected_surplus_kg": 0.4,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.4 kg of pork mince left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I09",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 1.9,
+   "expected_surplus_kg": 0.3,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.3 kg of salmon fillet left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I10",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.0,
+   "expected_surplus_kg": 0.3,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.3 kg of mackerel left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I01",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.5,
+   "expected_surplus_kg": 0.7,
+   "guaranteed_kg": 0.4,
+   "reason": "Rain forecast: fewer shoppers this afternoon, lettuce surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I02",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.4,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Rain forecast: fewer shoppers this afternoon, tomatoes surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I03",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.1,
+   "expected_surplus_kg": 0.4,
+   "guaranteed_kg": 0.2,
+   "reason": "Rain forecast: fewer shoppers this afternoon, spinach surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I04",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.0,
+   "expected_surplus_kg": 0.6,
+   "guaranteed_kg": 0.3,
+   "reason": "Rain forecast: fewer shoppers this afternoon, bananas surplus likely.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I05",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.7,
+   "expected_surplus_kg": 0.5,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.5 kg of bread loaf left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I06",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.8,
+   "expected_surplus_kg": 0.2,
+   "guaranteed_kg": 0.1,
+   "reason": "Usual Friday pattern: about 0.2 kg of croissants left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I07",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 4.1,
+   "expected_surplus_kg": 0.4,
+   "guaranteed_kg": 0.3,
+   "reason": "Usual Friday pattern: about 0.4 kg of chicken thigh left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I08",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.8,
+   "expected_surplus_kg": 0.3,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.3 kg of pork mince left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I09",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 2.5,
+   "expected_surplus_kg": 0.3,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.3 kg of salmon fillet left at closing.",
+   "reason_ai": ""
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I10",
+   "rain": true,
+   "temp_c": 9,
+   "on_hand_kg": 3.6,
+   "expected_surplus_kg": 0.3,
+   "guaranteed_kg": 0.2,
+   "reason": "Usual Friday pattern: about 0.3 kg of mackerel left at closing.",
+   "reason_ai": ""
+  }
+ ],
+ "evening": [
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I01",
+   "actual_surplus_kg": 1.5
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I02",
+   "actual_surplus_kg": 0.6
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I03",
+   "actual_surplus_kg": 0.6
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I04",
+   "actual_surplus_kg": 1.0
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I05",
+   "actual_surplus_kg": 0.9
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I06",
+   "actual_surplus_kg": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I07",
+   "actual_surplus_kg": 0.9
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I08",
+   "actual_surplus_kg": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I09",
+   "actual_surplus_kg": 0.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S1",
+   "item_id": "I10",
+   "actual_surplus_kg": 0.6
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I01",
+   "actual_surplus_kg": 1.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I02",
+   "actual_surplus_kg": 0.7
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I03",
+   "actual_surplus_kg": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I04",
+   "actual_surplus_kg": 0.7
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I05",
+   "actual_surplus_kg": 0.8
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I06",
+   "actual_surplus_kg": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I07",
+   "actual_surplus_kg": 0.6
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I08",
+   "actual_surplus_kg": 0.6
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I09",
+   "actual_surplus_kg": 0.6
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S2",
+   "item_id": "I10",
+   "actual_surplus_kg": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I01",
+   "actual_surplus_kg": 1.2
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I02",
+   "actual_surplus_kg": 0.8
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I03",
+   "actual_surplus_kg": 0.6
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I04",
+   "actual_surplus_kg": 0.8
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I05",
+   "actual_surplus_kg": 0.7
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I06",
+   "actual_surplus_kg": 0.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I07",
+   "actual_surplus_kg": 0.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I08",
+   "actual_surplus_kg": 0.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I09",
+   "actual_surplus_kg": 0.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S3",
+   "item_id": "I10",
+   "actual_surplus_kg": 0.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I01",
+   "actual_surplus_kg": 0.9
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I02",
+   "actual_surplus_kg": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I03",
+   "actual_surplus_kg": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I04",
+   "actual_surplus_kg": 0.6
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I05",
+   "actual_surplus_kg": 0.5
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I06",
+   "actual_surplus_kg": 0.3
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I07",
+   "actual_surplus_kg": 0.3
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I08",
+   "actual_surplus_kg": 0.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I09",
+   "actual_surplus_kg": 0.3
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S4",
+   "item_id": "I10",
+   "actual_surplus_kg": 0.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I01",
+   "actual_surplus_kg": 0.8
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I02",
+   "actual_surplus_kg": 0.4
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I03",
+   "actual_surplus_kg": 0.3
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I04",
+   "actual_surplus_kg": 0.7
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I05",
+   "actual_surplus_kg": 0.6
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I06",
+   "actual_surplus_kg": 0.2
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I07",
+   "actual_surplus_kg": 0.3
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I08",
+   "actual_surplus_kg": 0.3
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I09",
+   "actual_surplus_kg": 0.3
+  },
+  {
+   "date": "2026-12-11",
+   "store_id": "S5",
+   "item_id": "I10",
+   "actual_surplus_kg": 0.3
+  }
+ ]
+}
