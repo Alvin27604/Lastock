@@ -6,7 +6,7 @@
 // group rows and add up kilograms. They never compute prices, allocations or money.
 import { handle } from './mock/server.js'
 
-export const USE_MOCK = true
+export const USE_MOCK = false
 
 // Demo buyers to pick from (names only; the API decides prices by buyer_type).
 export const BUYERS = [
