@@ -2,26 +2,25 @@
 
 import streamlit as st
 
-st.set_page_config(page_title="ラストック", layout="wide")
+from pages import _ui as ui
+
+st.set_page_config(page_title="ラストック", page_icon="🥬", layout="wide")
 
 # Shared demo state (see docs/spec.md section 1)
 st.session_state.setdefault("listings", None)
 st.session_state.setdefault("reservations", [])
 st.session_state.setdefault("allocation", None)
 
-st.sidebar.markdown("## ラストック")
-role = st.sidebar.radio("View as", ["Store", "Buyer", "Results"], key="role")
+# The day rail at the top stands in for logging in: each step names its role
+# (Store, Buyer, Results), and a step's page is that role's view.
+pages = [
+    st.Page(ui.PAGES["board"], title="Surplus board", url_path="board", default=True),
+    st.Page(ui.PAGES["marketplace"], title="Marketplace", url_path="marketplace"),
+    st.Page(ui.PAGES["evening"], title="Evening count", url_path="evening"),
+    st.Page(ui.PAGES["results"], title="Net value", url_path="results"),
+]
+page = st.navigation(pages, position="hidden")
 
-pages = {
-    "Store": [
-        st.Page("pages/1_board.py", title="Surplus board (14:00)"),
-        st.Page("pages/3_evening.py", title="Evening count"),
-    ],
-    "Buyer": [
-        st.Page("pages/0_marketplace_demo.py", title="Marketplace (look test)"),
-        st.Page("pages/2_marketplace.py", title="Marketplace"),
-    ],
-    "Results": [st.Page("pages/4_results.py", title="Net value")],
-}
-
-st.navigation(pages[role], position="top").run()
+ui.style()
+ui.rail(page.url_path or "board")
+page.run()

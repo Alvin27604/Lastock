@@ -5,3 +5,15 @@ primaryColor = "#C2412D"
 backgroundColor = "#F7F5EE"
 secondaryBackgroundColor = "#EAE6DA"
 textColor = "#13302A"
+
+# BIZ UDPGothic: Morisawa's universal-design face, built for signage and forms.
+# Zen Kaku Gothic New for headings and the wordmark.
+font = "BIZ UDPGothic:https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap, sans-serif"
+headingFont = "Zen Kaku Gothic New:https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap, sans-serif"
+baseRadius = "6px"
+borderColor = "#D9D3C3"
+dataframeHeaderBackgroundColor = "#EAE6DA"
+chartCategoricalColors = ["#13302A", "#C9C1A9", "#E3B23C", "#C2412D"]
+
+[client]
+toolbarMode = "minimal"
