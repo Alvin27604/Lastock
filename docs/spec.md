@@ -161,7 +161,7 @@ Only items from published stores.
 {"buyer": "Trattoria Kita", "buyer_type": "restaurant", "store_id": "S1", "item_id": "I01",
  "guaranteed_kg": 0.8, "extra_kg": 0.5}
 ```
-returns the saved reservation with its `order` number and `price_per_kg` and `estimated_cost`. Returns 400 if `guaranteed_kg` is more than `guaranteed_left_kg`.
+returns the saved reservation with its `order` number and `price_per_kg` and `estimated_cost`. Optional field `"after_1600": true` applies the 16:00 price. Returns 400 if the store has not published, if `guaranteed_kg` is more than `guaranteed_left_kg`, or if both amounts are 0.
 
 `GET /api/reservations` (optional `?buyer=Trattoria%20Kita`) returns the list of saved reservations in the same shape.
 
@@ -188,7 +188,7 @@ returns
   "missed_guarantees": []
 }
 ```
-`fill_rate` is guaranteed kg delivered divided by guaranteed kg reserved (pilot target ≥ 0.8). `kind` is `guaranteed`, `extra` or `donation`.
+`fill_rate` is guaranteed kg delivered divided by guaranteed kg reserved (pilot target ≥ 0.8); it is `null` when nothing was reserved. Each entry in `missed_guarantees` is `{"order", "buyer", "item_id", "reserved_kg", "delivered_kg"}`. `kind` is `guaranteed`, `extra` or `donation`.
 
 ### 6.5 Net value (screen 4)
 `GET /api/net-value`
