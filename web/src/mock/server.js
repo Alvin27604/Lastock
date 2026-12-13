@@ -56,6 +56,8 @@ function allocate(storeId, counts) {
 
 const routes = {
   'GET /stores': () => data.stores,
+  // Spec 6.7: buyer profiles. The mock has no menus, so menu matching simply shows nothing.
+  'GET /buyers': () => [],
 
   'GET /board': (q) => {
     const rows = data.board.filter((b) => b.store_id === q.store_id)

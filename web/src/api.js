@@ -38,10 +38,14 @@ const r1 = (x) => Math.round(x * 10) / 10
 const sumKg = (rows, key) => r1(rows.reduce((a, r) => a + (Number(r[key]) || 0), 0))
 
 let storesCache = null
+let buyersCache = null
 const lastCount = {} // evening result per store, so it is still shown after leaving the page
 
 export const api = {
   stores: () => (storesCache ??= call('GET', '/stores')),
+
+  // Buyer profiles with their menus (spec 6.7). Older backends without this route give [].
+  buyers: () => (buyersCache ??= call('GET', '/buyers').catch(() => [])),
 
   async board(storeId) {
     const b = await call('GET', `/board?${qs({ store_id: storeId })}`)
@@ -52,11 +56,15 @@ export const api = {
 
   publish: (storeIds) => call('POST', '/listings/publish', { store_ids: storeIds }),
 
-  async listings(buyerType, after1600) {
-    const rows = await call('GET', `/listings?${qs({ buyer_type: buyerType, after_1600: after1600 })}`)
+  // buyer (optional): adds each row's menu_fit for that buyer (spec 6.7).
+  async listings(buyerType, after1600, buyer) {
+    const rows = await call('GET', `/listings?${qs({ buyer_type: buyerType, after_1600: after1600, ...(buyer ? { buyer } : {}) })}`)
     return { listings: rows, store_count: new Set(rows.map((r) => r.store_id)).size,
       guaranteed_left_kg: sumKg(rows, 'guaranteed_left_kg'), pickup: PICKUP }
   },
+
+  // Live ai& menu analysis (spec 6.7). Slow; 503 with a detail message when ai& is unavailable.
+  analyseMenu: (body) => call('POST', '/menu-fit/analyse', body),
 
   async reserve(body) {
     return call('POST', '/reservations', body)
