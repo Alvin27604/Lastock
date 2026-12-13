@@ -1,6 +1,6 @@
 # CLAUDE.md: ラストック prototype
 
-Stable rules for this project. Two people work on it, each with their own Claude Code session, and both sessions read this file. The full spec (screens, data, functions, business rules) is in `docs/spec.md`.
+Stable rules for this project. Two people work on it, each with their own Claude Code session, and both sessions read this file. The full spec (screens, data, functions, business rules, API) is in `docs/spec.md`.
 
 ## Project
 NextGen Hackacase 2026, Day 2 prototype for Case 02 (food waste at the fictional supermarket chain Yamabuki). The judges need a working primary user journey tied to the business model; simulated data and mock integrations are allowed.
@@ -8,22 +8,39 @@ NextGen Hackacase 2026, Day 2 prototype for Case 02 (food waste at the fictional
 ラストック is a B2B marketplace for fresh supermarket surplus (produce, bakery, meat, seafood; deli is out of scope). At 14:00 the store sees its forecast surplus, buyers (restaurants and processors) reserve it, the evening count allocates it, and buyers collect the next morning. Free to join, 15% commission per sale, forecasting as an optional paid upgrade.
 
 ## Architecture
-- Everything is Python. Streamlit for the UI, pandas for data, scikit-learn for the forecast (phase 2).
-- No database, no login, no live API calls. State lives in `st.session_state`; a sidebar role switch (Store / Buyer / Results) stands in for logging in.
-- Forecasts and AI wording are computed ahead of time and saved as CSV in `data/`. The app only reads them.
-- Pages never contain business logic. They call functions in `src/lastock/` (see `docs/spec.md`).
+```
+React + JavaScript + Tailwind (Vite)   web/          Alvin
+        │  fetch, JSON over HTTP (/api/...)
+FastAPI                                src/lastock/api.py
+        │
+Python: data, forecast, pricing, allocation, net value   src/lastock/   Ishaan
+        │
+CSV files in data/ (simulated)
+```
+- **No database.** Data comes from the CSV files in `data/`. Demo state (published listings, reservations, allocations) lives in the API's memory and is cleared by `POST /api/reset`.
+- **All business logic is Python.** The frontend only displays data and sends user actions to the API. It never calculates prices, allocations or money.
+- The API contract (every endpoint, request and response) is in `docs/spec.md` section 6. It is the interface between frontend and backend.
+- Forecasts and AI wording are computed ahead of time and saved in `data/`. Nothing trains a model or calls ai& during the demo.
+- **Streamlit fallback:** `app.py` and `pages/` hold a working Streamlit version of the same journey. It stays on `main` as the backup demo. Only fix bugs there; do not delete it.
 
 ## Team
-Two people work on this repo, each with their own Claude Code session.
-- **Ishaan** writes most of the code: data, forecast, business logic, app and pages.
-- **Alvin** works on the visual design of the front end: layout, colours, fonts, CSS, images (mainly `.streamlit/config.toml` and `assets/`).
+- **Ishaan:** backend. `src/lastock/` (including `api.py`), `data/`, `tests/`, the API contract in `docs/spec.md`. Works on `main`.
+- **Alvin:** frontend. `web/` (React app) with its own `web/CLAUDE.md` for frontend rules. Works on the branch `design/front-end-journey`.
 
-Because both push to the same repo:
-- Pull before starting work, and commit small changes often.
-- Check before changing something the other person is working on, especially page styling and the theme.
-- Function names, arguments and return columns in `docs/spec.md` are fixed. Change them only after both agree, and update the spec in the same commit.
+## Branches and merging
+- `main` must always run. The demo video is recorded from `main`.
+- Alvin merges his branch into `main` at checkpoints (when a screen works), with a normal merge commit. Never squash.
+- Alvin picks up backend changes with `git merge main` on his branch.
+- Never delete or rename the other person's files on your branch: a later merge would delete them on `main` too.
+- This root `CLAUDE.md` and `docs/spec.md` are edited on `main` only.
+- Pull before starting work, commit small changes often.
+- Endpoint paths, request fields and response fields in `docs/spec.md` are fixed. Fields may be added; changing or removing one needs both to agree, with the spec updated in the same commit.
 - CSV columns in `data/` are fixed. New columns may be added; existing ones are not renamed or removed.
 - Before `uv add`: pull first, then commit and push straight after.
+
+## Deliverables (Day 2)
+- Submission form closes at 17:15. Needed: the GitHub repo link and the slide deck.
+- The deck contains a demo video (recorded locally) or a link/QR to a live demo. Plan: video.
 
 ## Constants (must match the pitch deck)
 All live in `src/lastock/config.py`. Never hard-code these numbers elsewhere.
@@ -46,7 +63,7 @@ All live in `src/lastock/config.py`. Never hard-code these numbers elsewhere.
 | net value | what the store gains: 85% of sales plus disposal avoided, minus staff time | profit |
 
 ## Phases
-- Phase 1 (core journey): sample data, simple quantile forecast, all four screens working end to end.
+- Phase 1 (core journey): sample data, API, all four screens working end to end in React (Streamlit as fallback).
 - Phase 2 (bonus, only after phase 1 works): GradientBoostingRegressor forecast, AI-polished reasons via ai&.
 
 ## Working with Claude
@@ -55,7 +72,10 @@ All live in `src/lastock/config.py`. Never hard-code these numbers elsewhere.
 - Never commit `.env`, case PDFs, the pitch deck or other case material. The repo is public.
 
 ## Environment
-- Python 3.12, managed with uv: `uv sync`, `uv run streamlit run app.py`, `uv run pytest`.
-- Windows and PowerShell. Run uv and git from your own machine.
+- Python 3.12, managed with uv: `uv sync`, `uv run pytest`.
+- API: `uv run uvicorn lastock.api:app --reload` (http://localhost:8000, docs at /docs).
+- Frontend: in `web/`, `npm install` then `npm run dev` (http://localhost:5173). Vite forwards `/api` to port 8000.
+- Streamlit fallback: `uv run streamlit run app.py`.
+- Windows and PowerShell. Run uv, npm and git from your own machine.
 - ai& key: `AIAND_API_KEY` in `.env` (copy `.env.example`). Only the offline scripts use it.
-- Deploy: Streamlit Community Cloud from the GitHub repo `Alvin27604/Lastock`.
+- Repo: `Alvin27604/Lastock` (public). The demo runs locally.
