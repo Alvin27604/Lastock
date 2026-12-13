@@ -77,6 +77,11 @@
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 .dialog-in { animation: dialog-in .18s ease-out; }
 .fade-in { animation: fade-in .18s ease-out; }
+/* Menu upload: progress fill, menu lines and tags arriving */
+@keyframes lt-fill { from { width: 0; } to { width: 100%; } }
+@keyframes lt-line { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.lt-fill { animation: lt-fill .9s cubic-bezier(.4,0,.2,1) forwards; }
+.lt-line { animation: lt-line .28s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

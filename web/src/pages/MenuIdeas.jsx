@@ -6,6 +6,7 @@ import { api, BUYERS } from '../api.js'
 import MarketTabs from '../components/MarketTabs.jsx'
 import DishCard from '../components/menu/DishCard.jsx'
 import DishDialog from '../components/menu/DishDialog.jsx'
+import MenuUpload from '../components/menu/MenuUpload.jsx'
 import { Button, Empty, Photo, Select } from '../components/ui.jsx'
 import { RECIPES } from '../demo/recipes.js'
 import { kg } from '../lib/format.js'
@@ -40,7 +41,8 @@ export default function MenuIdeas({ onNavigate, onChanged, toast, storeId, setSt
   const [sort, setSort] = useState('fit')
   const [open, setOpen] = useState(null) // recipe id
 
-  const load = useCallback(() => { api.listings('restaurant', false).then(setData) }, [])
+  // With the buyer, each listing carries that buyer's precomputed menu fit (spec 6.7).
+  const load = useCallback(() => { api.listings('restaurant', false, buyer).then(setData) }, [buyer])
   useEffect(load, [load])
   useEffect(() => { api.stores().then(setStores); api.buyers().then(setProfiles) }, [])
 
@@ -49,7 +51,13 @@ export default function MenuIdeas({ onNavigate, onChanged, toast, storeId, setSt
   const byItem = useMemo(
     () => Object.fromEntries((data?.listings ?? []).filter((l) => l.store_id === store).map((l) => [l.item_id, l])),
     [data, store])
-  const menu = (profiles.find((p) => p.buyer === buyer)?.menu ?? []).join(' | ').toLowerCase()
+  const profile = profiles.find((p) => p.buyer === buyer)
+  const menu = (profile?.menu ?? []).join(' | ').toLowerCase()
+  const savedFits = useMemo(() => {
+    const seen = new Map()
+    for (const l of data?.listings ?? []) if (l.menu_fit && !seen.has(l.item_id)) seen.set(l.item_id, l.menu_fit)
+    return [...seen.values()]
+  }, [data])
 
   const matches = useMemo(
     () => RECIPES.map((r) => ({ ...matchRecipe(r, byItem), onMenu: r.menuMatch.some((w) => menu.includes(w)) }))
@@ -112,6 +120,9 @@ export default function MenuIdeas({ onNavigate, onChanged, toast, storeId, setSt
         <Select label={t('sortBy')} value={sort} onChange={setSort} className="w-[calc(50%-10px)] sm:w-52"
           options={Object.keys(SORTS).map((v) => ({ value: v, label: t(`menu.sort.${v}`) }))} />
       </div>
+
+      <MenuUpload key={buyer} buyer={buyer} profile={profile} savedFits={savedFits} byItem={byItem}
+        storeLabel={storeLabel} onOpenDish={setOpen} />
 
       {/* Ingredient chips: what this store has free, as in a pantry */}
       <div className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
