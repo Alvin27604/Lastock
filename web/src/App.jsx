@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { CheckCircle2, CircleAlert } from 'lucide-react'
 import { api } from './api.js'
 import Header from './components/Header.jsx'
+import NextStep from './components/NextStep.jsx'
 import Board from './pages/Board.jsx'
 import Marketplace from './pages/Marketplace.jsx'
 import Evening from './pages/Evening.jsx'
@@ -54,6 +55,7 @@ export default function App() {
     <div className="min-h-screen">
       <Header page={page === 'menu' ? 'marketplace' : page} onNavigate={navigate} done={done} onReset={reset} />
       <main className="mx-auto max-w-[1240px] px-4 pb-24 pt-8 sm:px-6">
+        <NextStep page={page === 'menu' ? 'marketplace' : page} done={done} onNavigate={navigate} />
         <Page key={`${page}-${version}`} onNavigate={navigate} onChanged={refresh} toast={toast}
           storeId={storeId} setStoreId={setStoreId} />
       </main>

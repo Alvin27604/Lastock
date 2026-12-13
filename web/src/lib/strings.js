@@ -6,6 +6,8 @@ export const STRINGS = {
     'time.board': '14:00', 'time.marketplace': 'From 14:00', 'time.evening': 'Closing', 'time.results': 'Pickup 08:00',
     'role.board': 'Store', 'role.marketplace': 'Buyer', 'role.evening': 'Store', 'role.results': 'Results',
     'slogan.1': 'Tomorrow’s surplus,', 'slogan.2': 'sold today.',
+    'next.go': 'Next: {step}', 'next.hint.board': 'Publish a store to continue',
+    'next.hint.marketplace': 'Reserve an item to continue', 'next.hint.evening': 'Confirm the count to continue',
     reset: 'Reset demo', resetDone: 'Demo reset. Start again from the surplus board.',
     language: 'Language', themeDark: 'Switch to dark mode', themeLight: 'Switch to light mode', close: 'Close',
 
@@ -147,6 +149,8 @@ export const STRINGS = {
     'time.board': '14:00', 'time.marketplace': '14:00から', 'time.evening': '閉店時', 'time.results': '受取 08:00',
     'role.board': '店舗', 'role.marketplace': 'バイヤー', 'role.evening': '店舗', 'role.results': '結果',
     'slogan.1': '明日の余剰を、', 'slogan.2': '今日売る。',
+    'next.go': '次へ：{step}', 'next.hint.board': '店舗を公開すると次に進めます',
+    'next.hint.marketplace': '商品を予約すると次に進めます', 'next.hint.evening': 'カウントを確定すると次に進めます',
     reset: 'デモをリセット', resetDone: 'デモをリセットしました。余剰ボードからやり直してください。',
     language: '言語', themeDark: 'ダークモードに切り替え', themeLight: 'ライトモードに切り替え', close: '閉じる',
 
